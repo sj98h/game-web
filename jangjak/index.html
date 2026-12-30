@@ -7,16 +7,24 @@ Object.defineProperty(document,'hidden',{get:()=>off||hid.call(document)});Objec
 const tell=()=>document.dispatchEvent(new Event('visibilitychange'));
 window.OSHost={pause(){if(off)return;off=true;tell()},resume(){if(!off)return;off=false;tell();const w=q;q=new Map();w.forEach((f,id)=>run(id,f))},exit(){this.pause();dispatchEvent(new Event('pagehide'))}}})()</script><script type="module">
 import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js";
-const sdk=createSDK();
+const sdk=createSDK(),AD='x5WFZ-LRHM-AKSF-VL7T';
 sdk.on('pause',()=>OSHost.pause());
 sdk.on('resume',()=>OSHost.resume());
 sdk.on('exit',()=>OSHost.exit());
+/* 뒤로 가기: 열린 창을 먼저 닫는다 */
 sdk.onBackPressed(()=>{const m=document.getElementById('modal');if(!m||!m.firstChild)return false;const b=m.querySelector('#cl2,[data-x]');if(!b)return false;b.click();return true});
 const safe=a=>{if(!a)return;const s=document.documentElement.style;s.boxSizing='border-box';for(const k of ['top','bottom','left','right'])if(a[k])s.setProperty('padding-'+k,a[k]+'px')};
+/* 보상형 광고. 게임은 window.ADS만 본다 */
+const load=()=>{try{sdk.ads.loadRewarded({placementId:AD})}catch(e){console.error('loadRewarded',e)}};
+function ads(){if(!sdk.ads.isSupported('rewarded'))return;load();
+  window.ADS={ready:()=>sdk.ads.isSupported('rewarded'),async show(){
+    try{const r=await sdk.ads.showRewardedAsync({placementId:AD,requestId:'jj-'+Date.now()+'-'+Math.random().toString(36).slice(2,10)});
+      if(r.status==='failed')console.warn('ad',r.reason);if(r.reason!=='timeout')load();return r.status}
+    finally{OSHost.resume()}}}}   /* resume 이벤트가 안 와도 게임이 멈춰 있지 않게 */
 sdk.initializeAsync().then(info=>{
   if(info.err)return;
   safe(info.safeArea);
-  const go=()=>{sdk.setLoadingProgress(100);sdk.startGameAsync().catch(e=>console.error('startGameAsync',e.reason,e.message))};
+  const go=()=>{sdk.setLoadingProgress(100);sdk.startGameAsync().then(ads).catch(e=>console.error('startGameAsync',e.reason,e.message))};
   document.readyState==='complete'?go():addEventListener('load',go,{once:true});
 }).catch(e=>console.error('initializeAsync',e.reason,e.message));
 </script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
@@ -70,6 +78,10 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 #fire{width:14px;height:84px;border-radius:7px;background:var(--ink);padding:3px;display:flex;align-items:flex-end}
 #fire i{display:block;width:100%;border-radius:4px;background:#ff7a2a;height:0}
 .hot #fire i{background:#fff}
+/* 불꽃과 온도계 전체가 버튼이고, 아래 이름표만 보인다 */
+#hotad{position:absolute;inset:-6px -12px auto;height:calc(100% + 30px);display:flex;align-items:flex-end;justify-content:center;pointer-events:auto;font:900 13px/24px var(--g);color:var(--ink)}#hotad span{padding:0 11px;border-radius:12px;background:var(--yel)}
+#jobad{grid-area:1/2;pointer-events:auto;min-height:44px;margin:-6px -4px -4px 0;padding:0 14px;border-radius:12px;background:var(--yel);color:var(--ink);font:900 14px/1.2 var(--g)}
+.go.alt{background:#f1ecf7;box-shadow:none}.go:disabled{background:#e6dff0;box-shadow:none;font-size:18px}.cnt{margin:0;font-size:14px;color:var(--ink2)}
 #fl{font-size:14px;-webkit-text-stroke-width:4px}
 .pop{animation:pop .22s ease-out}@keyframes pop{0%{transform:scale(1.6) rotate(-6deg)}}
 #job{min-height:58px;left:20px;right:20px;bottom:14px;margin:auto;max-width:440px;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px 12px;font-size:14px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}
@@ -170,8 +182,8 @@ textarea{display:block;width:100%;height:84px;font-size:16px;border:2px solid #c
 <div id="side"><div id="dial"><div><span id="sn"></span><b id="sm"></b></div></div><button id="me" aria-label="프로필"></button><button id="cog" aria-label="설정"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M3 5h16M3 11h16M3 17h16"/></svg></button></div>
 <div id="road"><div id="rail"><i></i></div><p><span class="t" id="nx"></span><span class="t" id="left"></span></p></div></div>
 <div class="hud" id="combo"><span class="t" id="cn"></span><span class="t" id="cl"></span></div>
-<div class="hud" id="temp" role="img" aria-label="도끼 온도"><svg viewBox="0 0 40 48"><path d="M22 1Q24 12 32 20T36 36Q32 48 20 47T4 34Q4 24 11 17Q12 24 16 25Q14 10 22 1Z" fill="#f0431f" stroke="#23143a" stroke-width="4" paint-order="stroke"/><path d="M21 21Q22 29 27 33T26 44Q14 48 12 38Q12 31 21 21Z" fill="#ffcf1f"/></svg><div id="fire"><i></i></div><span class="t" id="fl"></span></div>
-<div class="hud" id="judge" aria-live="off"></div><div class="hud" id="job" hidden><b></b><span></span><i></i></div><div class="hud" id="toast" role="status"></div>
+<div class="hud" id="temp" role="group" aria-label="도끼 온도"><svg viewBox="0 0 40 48"><path d="M22 1Q24 12 32 20T36 36Q32 48 20 47T4 34Q4 24 11 17Q12 24 16 25Q14 10 22 1Z" fill="#f0431f" stroke="#23143a" stroke-width="4" paint-order="stroke"/><path d="M21 21Q22 29 27 33T26 44Q14 48 12 38Q12 31 21 21Z" fill="#ffcf1f"/></svg><div id="fire"><i></i></div><span class="t" id="fl"></span><button id="hotad" hidden></button></div>
+<div class="hud" id="judge" aria-live="off"></div><div class="hud" id="job" hidden><b></b><span></span><i></i><button id="jobad" hidden></button></div><div class="hud" id="toast" role="status"></div>
 <div id="lobby"></div></main>
 <aside id="sheet"><div id="tabs" role="tablist"></div><div id="pane"></div></aside></div>
 <div id="modal"></div>
@@ -421,6 +433,32 @@ function crack(j){const c=audio();if(!c)return;const s=c.createBufferSource(),q=
  if(j===0){const sc=[0,2,4,7,9,12,14,16,19,21,24],k=Math.pow(2,(hot>0&&chain?sc[Math.min(10,chain%16>10?20-chain%16:chain%16)]:sc[Math.min(7,Math.floor(combo/3))])/12);[523,659,784].forEach((h,i)=>tone(h*k,h*k*.98,.2,.03+i*.045,'sine',.13))}}
 const coin=()=>[880,1318].forEach((h,i)=>tone(h,h,.12,i*.07,'square',.05));
 
+/* ---------- 보상형 광고 ----------
+   광고를 틀어 주는 쪽(원스토어 등)이 window.ADS={ready(),show()}를 넣어 준다. 없으면 버튼이 아예 안 보인다.
+   show()는 'rewarded' | 'dismissed' | 'failed'. 끝까지 본 rewarded일 때만 준다 */
+const ADMAX={away:3,fire:3,order:1,end:1};let adBusy=false,offer=null;
+const adDay=()=>S.ads&&S.ads.day===today()?S.ads:S.ads={day:today()};
+const adLeft=k=>ADMAX[k]-(adDay()[k]||0);
+const adOn=k=>{try{return!adBusy&&adLeft(k)>0&&!!window.ADS&&window.ADS.ready()}catch(e){return false}};
+async function watch(k){if(!adOn(k))return'failed';adBusy=true;let r='failed';
+ try{r=await window.ADS.show()}catch(e){}
+ adBusy=false;prev=Date.now();if(r==='rewarded'){const d=adDay();d[k]=(d[k]||0)+1}
+ /* 광고가 소리 장치를 붙잡고 안 놓으면 새로 만든다 */
+ if(ac&&!S.mute){const c=ac;c.resume().catch(()=>0);setTimeout(()=>{if(ac===c&&c.state!=='running'&&!document.hidden){ac=null;c.close().catch(()=>0)}},600)}
+ return r}
+/* 창 안의 광고 버튼 하나를 살린다 */
+function adButton(k,give){const b=$('adb');if(!b)return;b.onclick=async()=>{b.disabled=true;const r=await watch(k);
+  if(r==='rewarded'){give();save();coin();return}
+  if(!b.isConnected)return;b.textContent=r==='dismissed'?_('끝까지 봐야 받을 수 있어요','Watch to the end to get it'):_('지금은 볼 광고가 없어요','No ad available right now');b.disabled=r!=='dismissed'}}
+const adb=t=>`<button class="go" id="adb">${t}</button>`;
+function fireAd(){if(hot>0||S.end||!adOn('fire'))return;
+ card(_('바로 불붙이기','Light it now'),_('광고를 끝까지 보면 도끼에 불이 붙습니다','Watch an ad to the end and your axe catches fire'),`${adb(_('광고 보고 불붙이기','Watch ad, light axe'))}<button class="go alt" data-x>${_('그만두기','Cancel')}</button><p class="cnt">${_('오늘 '+adLeft('fire')+'번 남음',adLeft('fire')+' left today')}</p>`);
+ adButton('fire',()=>{shut();ignite()})}
+async function orderAd(){const o=offer;if(!o||adBusy)return;const r=await watch('order');
+ if(r==='rewarded'){offer=null;S.money+=o.pay;save();toast(_('한 번 더! +','Doubled! +')+won(o.pay));coin()}
+ else{if(r==='failed')offer=null;toast(r==='dismissed'?_('끝까지 봐야 받을 수 있어요','Watch to the end to get it'):_('지금은 볼 광고가 없어요','No ad available right now'))}hud()}
+function ignite(){fever=0;hot=burnT();S.life.fever++;chain=loot=0;ev('fever');toast(_('불붙은 도끼! 어떻게 베어도 완벽','Axe on fire! Every cut is perfect'));tone(120,900,.5,0,'sawtooth',.12);hud()}
+
 /* ---------- 진행 ---------- */
 let tq=[];function toast(t){if(zz)return;tq.push(t);if(tq.length>4)tq.splice(1,1);if(tq.length===1)nextToast()}
 function nextToast(){const d=document.createElement('div');d.textContent=tq[0];$('toast').replaceChildren(d);setTimeout(()=>{d.remove();tq.shift();if(tq.length)nextToast()},1500)}
@@ -428,7 +466,7 @@ function daily(){if(!S.daily||S.daily.day!==today()){const p=[...DAILY.keys()].s
 function ev(k,n=1){
  daily().q.forEach(q=>{const d=DAILY[q.i];if(d[0]===k)q.n=k==='combo'?Math.max(q.n,n):q.n+n});
  if(order&&order.k===k){order.got=k==='combo'?Math.max(order.got,n):order.got+n;
-  if(order.got>=order.need){const r=order.pay;S.money+=r;S.life.order++;order=null;wait=50;ev('order');toast(_('주문 완료! +','Order done! +')+won(r));coin()}}
+  if(order.got>=order.need){const r=order.pay;S.money+=r;S.life.order++;order=null;wait=50;ev('order');toast(_('주문 완료! +','Order done! +')+won(r));coin();if(adOn('order'))offer={pay:r,t:15}}}
 }
 function newOrder(){const s=Math.floor(Math.random()*3),b=Math.min(6,S.winter);order=[{k:'perfect',need:5+b,t:35,say:_('완벽하게','perfect splits')},{k:'cut',need:22+b,t:30,say:_('빠르게','quick swings')},{k:'combo',need:Math.max(8,combo+8),t:35,say:_('콤보로','combo')}][s];order.max=order.t;order.got=0;
  order.pay=Math.max(200,rate()*price()*30+axePow()*price()*90)}
@@ -442,25 +480,27 @@ function chop(acc,wood){
  const lv=level(),m=reward(j,combo,wood,isHot);if(level()>lv)toast(_('숙련도 '+level()+'! 손으로 팬 값 +3%','Skill '+level()+'! Hand-chopped pay +3%'));
  if(j===0){S.perfect++;S.life.perfect++;ev('perfect')}
  ev('cut');if(combo)ev('combo',combo);if(wood==='gold'){S.life.gold++}if(wood==='knot')ev('knot');
- if(!isHot){fever=Math.max(0,fever+HEAT[j]);if(fever>=100){fever=0;hot=burnT();S.life.fever++;chain=loot=0;ev('fever');toast(_('불붙은 도끼! 어떻게 베어도 완벽','Axe on fire! Every cut is perfect'));tone(120,900,.5,0,'sawtooth',.12)}}
+ if(!isHot){fever=Math.max(0,fever+HEAT[j]);if(fever>=100)ignite()}
  if(isHot){chain++;loot+=m}crack(j);hud();const e=$('cn');if(!calm){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
  houses();if(S.done>=goal())finish();
  return{j,m,broke:prev>=8&&j>1};
 }
 function away(sec){const cap=(2+2*S.perk[6])*3600,t=Math.min(sec,cap),r=rate();if(t<60||r<=0||S.end)return;
  const n=Math.min(r*t*.5,goal()*.15,Math.max(0,goal()*.95-S.done));if(n<1)return;const m=add(n,.5);houses();
- card(_('다녀오셨어요?','Welcome back'),(x=>_(x+' 동안 직원들이 일했습니다','Your crew worked for '+x))(clock(t).replace(/ \d+(초|s)$/,'')),`<dl><div><dt>${_('팬 장작','Logs chopped')}</dt><dd>${ea(n)}</dd></div><div><dt>${_('번 돈','Earned')}</dt><dd>${won(m)}</dd></div></dl><button class="go" data-x>${_('받기','Collect')}</button>`)}
+ card(_('다녀오셨어요?','Welcome back'),(x=>_(x+' 동안 직원들이 일했습니다','Your crew worked for '+x))(clock(t).replace(/ \d+(초|s)$/,'')),`<dl><div><dt>${_('팬 장작','Logs chopped')}</dt><dd>${ea(n)}</dd></div><div><dt>${_('번 돈','Earned')}</dt><dd>${won(m)}</dd></div></dl>${adOn('away')?adb(_('광고 보고 2배 받기','Watch ad for ×2')):''}<button class="go${adOn('away')?' alt':''}" data-x>${_('받기','Collect')}</button>`);
+ adButton('away',()=>{S.money+=m;shut();toast(_('2배로 받았어요! +','Doubled! +')+won(m))})}
 
 /* ---------- 창 ---------- */
 function card(h,p,b){$('modal').innerHTML=`<div class="ov" role="dialog" aria-modal="true" aria-label="${h}"><div class="card"><header><h2>${h}</h2><p>${p}</p></header><section>${b}</section></div></div>`;const x=$('modal').querySelector('[data-x]');if(x)x.onclick=shut;const g=$('modal').querySelector('button');if(g)g.focus({preventScroll:true})}
-const shut=()=>{$('modal').innerHTML='';dirty=true;hud()};
+const shut=()=>{if(adBusy)return;$('modal').innerHTML='';dirty=true;hud()};
 function finish(){
  if(zz){S.end=true;awake();S.end=false}
  if(!S.end){S.end=true;S.life.winter++;S.gain=emberGain();S.rec.push([S.winter,Math.floor(S.time)]);S.embers+=S.gain;[523,659,784,1047].forEach((x,i)=>tone(x,x,.5,i*.14,'sine',.2))}
  order=null;hot=0;save();hud();
- const nx=RULE[S.winter%5];
- card(_('온 마을이 따뜻해요','The whole village is warm'),nth(S.winter)+_(' 끝',' complete'),`<dl><div><dt>${_('걸린 시간','Time')}</dt><dd>${clock(S.time)}</dd></div><div><dt>${_('최고 콤보','Best combo')}</dt><dd>${S.best}</dd></div><div><dt>${_('완벽하게 가른 장작','Perfect splits')}</dt><dd>${ea(S.perfect)}</dd></div><div><dt>${_('완벽 비율','Perfect rate')}</dt><dd>${Math.round(S.perfect/Math.max(1,S.swipes)*100)}%</dd></div></dl><p class="note"><b>${_(`불씨 ${S.gain||0}개를 얻었어요.`,`You got ${S.gain||0} embers.`)}</b><br>${_('돈과 도끼, 직원은 두고 가지만 불씨로 산 능력, 도감, 숙련도는 남습니다.','Money, axe and crew stay behind. Ember perks, your tree collection and skill come with you.')}</p><p class="note"><b>${_('다음은','Next:')} ${nx.n}</b><br>${nx.d}</p><button class="go" id="next">${_(nth(S.winter+1)+' 시작','Start '+nth(S.winter+1))}</button>`);
- $('next').onclick=()=>{Object.assign(S,run0());S.winter++;S.money=2000*S.perk[5];combo=fever=0;wait=35;tab='perk';save();shut();draw();scene&&scene.reset2();toast(_('불씨로 능력을 키워 보세요','Spend embers on perks'))};
+ const nx=RULE[S.winter%5],bonus=adOn('end')&&S.adEnd!==S.winter?Math.ceil((S.gain||0)/2):0;
+ card(_('온 마을이 따뜻해요','The whole village is warm'),nth(S.winter)+_(' 끝',' complete'),`<dl><div><dt>${_('걸린 시간','Time')}</dt><dd>${clock(S.time)}</dd></div><div><dt>${_('최고 콤보','Best combo')}</dt><dd>${S.best}</dd></div><div><dt>${_('완벽하게 가른 장작','Perfect splits')}</dt><dd>${ea(S.perfect)}</dd></div><div><dt>${_('완벽 비율','Perfect rate')}</dt><dd>${Math.round(S.perfect/Math.max(1,S.swipes)*100)}%</dd></div></dl><p class="note"><b>${_(`불씨 ${S.gain||0}개를 얻었어요.`,`You got ${S.gain||0} embers.`)}</b><br>${_('돈과 도끼, 직원은 두고 가지만 불씨로 산 능력, 도감, 숙련도는 남습니다.','Money, axe and crew stay behind. Ember perks, your tree collection and skill come with you.')}</p><p class="note"><b>${_('다음은','Next:')} ${nx.n}</b><br>${nx.d}</p>${bonus?adb(_('광고 보고 불씨 '+bonus+'개 더','Watch ad for +'+bonus+' embers')):''}<button class="go${bonus?' alt':''}" id="next">${_(nth(S.winter+1)+' 시작','Start '+nth(S.winter+1))}</button>`);
+ adButton('end',()=>{S.embers+=bonus;S.adEnd=S.winter;$('adb').outerHTML=`<p class="cnt">${_('불씨 '+bonus+'개를 더 받았어요','You got '+bonus+' more embers')}</p>`;$('next').classList.remove('alt')});
+ $('next').onclick=()=>{if(adBusy)return;offer=null;Object.assign(S,run0());S.winter++;S.money=2000*S.perk[5];combo=fever=0;wait=35;tab='perk';save();shut();draw();scene&&scene.reset2();toast(_('불씨로 능력을 키워 보세요','Spend embers on perks'))};
 }
 const ic={x:'<svg width="18" height="18" viewBox="0 0 18 18" stroke="#23143a" stroke-width="3" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg>',b:'<svg width="18" height="18" viewBox="0 0 18 18" stroke="#23143a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 2L4 9l8 7"/></svg>',g:'<svg width="14" height="18" viewBox="0 0 14 18" stroke="#6a5c80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 2l8 7-8 7"/></svg>'};
 const night=(sky,lit)=>`<svg viewBox="0 0 200 110" aria-hidden="true"><path d="M150 14a22 22 0 1 0 22 32a26 26 0 0 1-22-32Z" fill="${lit}"/><g fill="${lit}"><circle cx="30" cy="22" r="2"/><circle cx="74" cy="12" r="1.500"/><circle cx="112" cy="30" r="2"/><circle cx="186" cy="70" r="1.500"/></g><path d="M0 110Q50 84 104 92T200 88V110Z" fill="${sky}"/><path d="M52 92V66h52v26Z" fill="${sky}"/><path d="M42 68Q58 62 64 46h28q6 16 22 22Z" fill="${sky}"/><path d="M62 72h12v11H62ZM82 72h12v11H82Z" fill="${lit}"/></svg>`;
@@ -557,7 +597,7 @@ function awake(){
  const z=zz;if(!z)return;zz=null;if(lock){lock.release().catch(()=>0);lock=null}$('idle').remove();document.body.classList.remove('zz');if(game)game.loop.wake();tq=[];$('toast').replaceChildren();prev=Date.now();save();draw();hud();if(scene)scene.reset2();
  if(S.end)return;const n=S.life.logs-z.done;if(n>0)card(_('잘 쉬셨어요?','Good rest?'),(x=>_(x+' 동안 알아서 자랐습니다','It grew by itself for '+x))(clock((Date.now()-z.t)/1000)),`<dl><div><dt>${_('팬 장작','Logs chopped')}</dt><dd>${ea(n)}</dd></div><div><dt>${_('강화와 고용','Upgrades and hires')}</dt><dd>${_(z.buy+'번',z.buy)}</dd></div></dl><button class="go" data-x>${_('계속 패기','Keep chopping')}</button>`)}
 function boot2(){combo=fever=hot=0;order=null;tab='work';save();face2();draw();scene&&scene.reset2();if(S.end&&playing)finish()}
-$('cog').onclick=settings;
+$('cog').onclick=settings;$('hotad').onclick=fireAd;$('jobad').onclick=orderAd;
 /* ---------- 프로필. 항목을 늘릴 때는 아래 STATS에 한 줄만 더한다 ---------- */
 const RANK=[[1,'견습 나무꾼','Apprentice'],[8,'동네 나무꾼','Village Chopper'],[20,'소문난 나무꾼','Talk of the Town'],[40,'장작 장인','Firewood Master'],[70,'산신령도 아는 사람','Friend of the Mountain Spirit'],[110,'전설의 나무꾼','Legendary Woodcutter']];
 const rank=()=>RANK.filter(r=>r[0]<=level()).pop()[EN?2:1];
@@ -644,7 +684,9 @@ function hud(){
  document.querySelectorAll('.h').forEach((e,i)=>e.classList.toggle('on',i<S.house));document.querySelectorAll('#rail s').forEach((e,i)=>e.classList.toggle('on',i<S.house));
  txt('cn',combo>1?String(combo):'');txt('cl',combo>1?_('콤보 ×','combo ×')+comboMul(combo).toFixed(1):'');$('cn').style.color=combo>=50?'#ff7ad0':combo>=25?'#ff9a3c':combo>=10?'#ffcf1f':'#fff';
  $('fire').firstElementChild.style.height=(hot>0?hot/burnT()*100:fever)+'%';txt('fl',hot>0?_('3배','×3'):'');
- const j=$('job');j.hidden=!order;if(order){j.children[0].textContent=`${_('이장님 주문','Chief wants')}: ${order.say} ${order.got}/${order.need}`;j.children[1].textContent='+'+won(order.pay);j.children[2].style.width=order.t/order.max*100+'%'}
+ const j=$('job'),of=!order&&offer;$('hotad').hidden=!(playing&&hot<=0&&!S.end&&adOn('fire'));j.hidden=!order&&!of;$('jobad').hidden=!of;j.children[1].hidden=!!of;
+ if(of){j.children[0].textContent=_('주문값 한 번 더?','Get paid again?');$('jobad').textContent=_('광고 보고 +','Ad: +')+won(of.pay);j.children[2].style.width=of.t/15*100+'%'}
+ if(order){j.children[0].textContent=`${_('이장님 주문','Chief wants')}: ${order.say} ${order.got}/${order.need}`;j.children[1].textContent='+'+won(order.pay);j.children[2].style.width=order.t/order.max*100+'%'}
 }
 
 /* ---------- 장작 패기 (Phaser) ---------- */
@@ -811,11 +853,12 @@ Promise.all([Promise.race([document.fonts.load("40px 'Bagel Fat One'",'장작').
 /* ---------- 시간 ---------- */
 let prev=Date.now(),tick=0;
 setInterval(()=>{
- const now=Date.now(),gap=(now-prev)/1000;prev=now;if(!playing||S.end)return;
+ const now=Date.now(),gap=(now-prev)/1000;prev=now;if(!playing||S.end||adBusy)return;
  if(zz&&gap<=90){const dt=Math.min(61,gap),h=axePow()*.4;S.time+=dt;S.xp+=dt*.3;carry+=(rate()+h)*dt;const n=Math.floor(carry);if(n){carry-=n;add(n,.5)}houses();if(S.done>=goal()){finish();return}if(++tick%5===0){if(S.auto)autoBuy();dim()}if(tick%25===0)save();return}
  if(gap>60){if(zz)awake();away(gap);return}if($('modal').firstChild)return;
  const dt=Math.min(1,gap);S.time+=dt;carry+=rate()*dt;const n=Math.floor(carry);if(n){carry-=n;add(n,.5)}
  if(hot>0){hot=Math.max(0,hot-dt);if(!hot)fireOut()}
+ if(offer&&(offer.t-=dt)<=0)offer=null;
  if(order){order.t-=dt;if(order.t<=0){order=null;wait=40;toast(_('이장님이 그냥 돌아가셨어요','The chief went home empty-handed'))}}else if((wait-=dt)<=0)newOrder();
  houses();hud();if(dirty||(tab==='work'&&amt===99)||(tab==='quest'&&tick%5===0))draw();else afford();
  if(S.done>=goal())finish();if(++tick%10===0)save();
@@ -835,7 +878,7 @@ const lobby=()=>{if(!$('lobby'))return;$('lobby').innerHTML=`<button id="lang" l
  $('go').onclick=()=>{playing=true;audio();$('lobby').remove();document.body.classList.remove('lob');draw();hud();const l=S.last;prev=Date.now();scene&&scene.reset2();if(S.end)finish();else if(l)away((Date.now()-l)/1000)}};
 /* 바뀌지 않는 글자는 여기서, 나머지는 draw와 hud가 그릴 때마다 고른다 */
 function words(){const d=document.documentElement;d.lang=EN?'en':'ko';document.body.classList.toggle('en',EN);document.title=NAME();TABS.forEach(t=>$('t-'+t[0]).textContent=t[EN?2:1]);
- $('me').setAttribute('aria-label',_('프로필','Profile'));$('cog').setAttribute('aria-label',_('메뉴','Menu'));$('temp').setAttribute('aria-label',_('도끼 온도','Axe heat'));lobby()}
+ $('hotad').innerHTML=`<span>${_('광고','AD')}</span>`;$('hotad').setAttribute('aria-label',_('광고 보고 도끼에 불붙이기','Watch an ad to light the axe'));$('me').setAttribute('aria-label',_('프로필','Profile'));$('cog').setAttribute('aria-label',_('메뉴','Menu'));$('temp').setAttribute('aria-label',_('도끼 온도','Axe heat'));lobby()}
 function setLang(v){EN=v;try{localStorage.setItem(LKEY,v?'en':'ko')}catch(e){}words();tq=[];$('toast').replaceChildren();if(order)order.say=order.k==='perfect'?_('완벽하게','perfect splits'):order.k==='cut'?_('빠르게','quick swings'):_('콤보로','combo');draw();hud()}
 document.body.classList.add('lob');words();
 daily();face2();draw();hud();
