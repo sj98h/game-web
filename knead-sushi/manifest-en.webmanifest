@@ -1,0 +1,17 @@
+{
+  "name": "Knead Sushi",
+  "short_name": "Knead Sushi",
+  "display": "standalone",
+  "start_url": "./",
+  "orientation": "portrait",
+  "theme_color": "#332039",
+  "background_color": "#332039",
+  "icons": [
+    {
+      "src": "chef.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "lang": "en"
+}
