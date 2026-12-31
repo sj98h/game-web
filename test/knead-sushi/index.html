@@ -28,7 +28,7 @@ const sdk=createSDK();
 sdk.on('pause',()=>OSHost.pause());
 sdk.on('resume',()=>OSHost.resume());
 sdk.on('exit',()=>OSHost.exit());
-/* 뒤로 가기: 화면의 닫기 버튼과 같은 일을 한다. 대사, 결산, 연출, 저장 실패 안내 중에는 화면을 바꾸지 않는다 */
+/* Back follows the current close action. Keep dialogue, closing, cutscenes and save warnings intact. */
 sdk.onBackPressed(()=>{
   if(saveWarning)return true;
   if(['groom','slice','knead','finish','serve'].includes(mode)){pause();return true}
