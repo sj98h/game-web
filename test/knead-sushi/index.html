@@ -4,8 +4,33 @@ window.requestAnimationFrame=f=>{const id=++n;off?q.set(id,f):run(id,f);return i
 window.cancelAnimationFrame=id=>{q.delete(id);if(live.has(id)){caf(live.get(id));live.delete(id)}};
 const hid=Object.getOwnPropertyDescriptor(Document.prototype,'hidden').get,vis=Object.getOwnPropertyDescriptor(Document.prototype,'visibilityState').get;
 Object.defineProperty(document,'hidden',{get:()=>off||hid.call(document)});Object.defineProperty(document,'visibilityState',{get:()=>off?'hidden':vis.call(document)});
-const tell=()=>document.dispatchEvent(new Event('visibilitychange'));
-window.OSHost={pause(){if(off)return;off=true;tell()},resume(){if(!off)return;off=false;tell();const w=q;q=new Map();w.forEach((f,id)=>run(id,f))},exit(){this.pause();dispatchEvent(new Event('pagehide'))}}})()</script><script>window.OSSafe=a=>{if(!a||!(a.top||a.bottom||a.left||a.right))return;const v={t:a.top||0,b:a.bottom||0,l:a.left||0,r:a.right||0};
+// The browser SDK sees our synthetic hidden state too. Check the native
+// getter on foreground so the SDK cannot wait forever for its own resume.
+let background=false,notifying=false;
+function tell(){
+  notifying=true;
+  try{document.dispatchEvent(new Event('visibilitychange'))}
+  finally{notifying=false}
+}
+function recover(){
+  if(off&&background&&!notifying&&!hid.call(document))window.OSHost.resume()
+}
+document.addEventListener('visibilitychange',recover);
+document.addEventListener('pointerdown',recover,true);
+window.addEventListener('pageshow',recover);
+window.OSHost={
+  pause(e){
+    const bg=!e||!e.reason||e.reason==='background';
+    if(off){if(!bg)background=false;return}
+    background=bg;off=true;tell()
+  },
+  resume(){
+    if(!off)return;
+    off=false;background=false;tell();
+    const w=q;q=new Map();w.forEach((f,id)=>run(id,f))
+  },
+  exit(){this.pause({reason:'exit'});dispatchEvent(new Event('pagehide'))}
+}})()</script><script>window.OSSafe=a=>{if(!a||!(a.top||a.bottom||a.left||a.right))return;const v={t:a.top||0,b:a.bottom||0,l:a.left||0,r:a.right||0};
 const W=Object.getOwnPropertyDescriptor(window,'innerWidth').get,H=Object.getOwnPropertyDescriptor(window,'innerHeight').get;
 Object.defineProperty(window,'innerWidth',{configurable:true,get:()=>W.call(window)-v.l-v.r});Object.defineProperty(window,'innerHeight',{configurable:true,get:()=>H.call(window)-v.t-v.b});
 for(const[k,d]of[['clientX',v.l],['clientY',v.t]]){const g=Object.getOwnPropertyDescriptor(MouseEvent.prototype,k).get;Object.defineProperty(MouseEvent.prototype,k,{configurable:true,get(){return g.call(this)-d}})}
@@ -25,7 +50,7 @@ button:focus-visible{outline:3px solid white;outline-offset:3px}
 <script src="locale.js"></script><script src="art.js"></script><script src="buttons.js"></script><script src="sprites.js"></script><script src="closet.js"></script><script src="solid.js"></script><script src="customers.js"></script><script src="effects.js"></script><script src="story.js"></script><script src="winter.js"></script><script src="games.js"></script><script src="shift.js"></script><script src="counter.js"></script><script src="paper.js"></script><script src="play.js"></script><script type="module">
 import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js";
 const sdk=createSDK();
-sdk.on('pause',()=>OSHost.pause());
+sdk.on('pause',e=>OSHost.pause(e));
 sdk.on('resume',()=>OSHost.resume());
 sdk.on('exit',()=>OSHost.exit());
 /* Back follows the current close action. Keep dialogue, closing, cutscenes and save warnings intact. */
