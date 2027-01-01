@@ -250,8 +250,8 @@ const DEX=[10,50,200,1000,5000];
 const RULE=[{n:['평범한 해','Ordinary Year'],d:['특별한 일 없이 춥기만 합니다','Nothing special. Just cold']},{n:['옹이 많은 해','Year of Knots'],d:['옹이나무가 자주 나오고 값이 두 배','Knotwood is common and worth double']},{n:['긴 한파','The Long Freeze'],d:['계절의 절반이 한파입니다','Half the seasons are a Freeze']},
  {n:['황금의 해','Golden Year'],d:['황금나무가 세 배 자주 나옵니다','Golden Trees show up three times as often']},{n:['바람 부는 해','Windy Year'],d:['장작이 흔들리지만 손으로 팬 값이 1.5배','Logs sway, but hand-chopped wood pays 1.5×']}];
 const PERK=[
- {n:['손맛','Good Hands'],d:['한 번에 패는 장작 +40%','Logs per chop +40%'],max:20,c:3},{n:['장사 수완','Haggling'],d:['모든 장작값 +25%','All wood prices +25%'],max:20,c:3},{n:['품앗이','Teamwork'],d:['직원 속도 +30%','Crew speed +30%'],max:20,c:3},
- {n:['굳은살','Calluses'],d:['실수해도 콤보 15% 유지','Keep 15% of your combo after a slip'],max:5,c:5},{n:['달군 쇠','Hot Iron'],d:['불붙은 시간 +1초','Burning time +1s'],max:8,c:4},{n:['종잣돈','Seed Money'],d:['겨울 시작 자금 +2,000원','Start each winter with +₩2,000'],max:10,c:2},{n:['밤샘 작업','Night Shift'],d:['자리 비운 동안 인정 시간 +2시간','Away earnings cover +2 more hours'],max:6,c:3}];
+ {n:['손맛','Good Hands'],d:['한 번에 패는 장작 +40%','Logs per chop +40%'],max:25,c:3},{n:['장사 수완','Haggling'],d:['모든 장작값 +25%','All wood prices +25%'],max:25,c:3},{n:['품앗이','Teamwork'],d:['직원 속도 +30%','Crew speed +30%'],max:25,c:3},
+ {n:['굳은살','Calluses'],d:['실수해도 콤보 15% 유지','Keep 15% of your combo after a slip'],max:6,c:5},{n:['달군 쇠','Hot Iron'],d:['불붙은 시간 +1초','Burning time +1s'],max:10,c:4},{n:['종잣돈','Seed Money'],d:['겨울 시작 자금 +2,000원','Start each winter with +₩2,000'],max:15,c:2},{n:['밤샘 작업','Night Shift'],d:['자리 비운 동안 인정 시간 +2시간','Away earnings cover +2 more hours'],max:9,c:3}];
 const GOALS=[
  {k:'logs',n:['평생 팬 장작','Logs chopped, all time'],v:[5e3,5e4,5e5,5e6,5e7]},{k:'perfect',n:['완벽하게 가르기','Perfect splits'],v:[30,300,2000,10000]},{k:'best',n:['최고 콤보','Best combo'],v:[15,40,80,150]},
  {k:'fever',n:['도끼에 불붙이기','Set the axe on fire'],v:[3,30,150,600]},{k:'gold',n:['황금나무 가르기','Split Golden Trees'],v:[1,20,100]},{k:'order',n:['주문 해내기','Finish orders'],v:[3,30,150]},{k:'winter',n:['겨울 나기','Survive winters'],v:[1,3,7,15]}];
@@ -262,11 +262,11 @@ const DAILY=[['perfect',['완벽하게 {}번 가르기','Split {} logs perfectly
    같은 계열을 2개, 3개 모으면 세트 효과(d, say)가 켜진다. f 계열, t 등급.
    은은 솜씨가 좋을수록 무지개만큼 세지고, 금은 누구에게나 무난하고, 무지개는 크게 주는 대신 크게 뺏는다 */
 const FAM=[
- {n:['도끼질','Axework'],c:'#c2410c',d:['완벽 판정이 넓어져요','Perfect is easier to hit'],say:['완벽 10번마다 장작 10배','Every 10th perfect: 10× logs']},
- {n:['불','Fire'],c:'#c81e1e',d:['불이 30% 더 빨리 붙어요','Axe heats up 30% faster'],say:['불붙은 동안 직원도 2배','Crew works 2× while the axe burns']},
- {n:['직원','Crew'],c:'#1d6fb8',d:['직원 속도 +30%','Crew speed +30%'],say:['15초마다 직원이 황금나무를 패요','Crew splits a Golden Tree every 15s']},
- {n:['희귀목','Rare Wood'],c:'#8a5a00',d:['황금나무 1.5배, 초희귀 2배','1.5× Golden Trees, 2× ultra-rares'],say:['황금나무를 가르면 불이 바로 붙어요','Golden Trees light the axe']},
- {n:['장사','Trade'],c:'#187a4b',d:['주문이 1.5배 빨리 와요','Orders come 1.5× sooner'],say:['주문을 해낼 때마다 장작값 +5%','Each finished order: wood price +5%']},
+ {n:['도끼질','Axework'],c:'#c2410c',d:['완벽 판정이 넓어져요','Perfect is easier to hit'],say:['완벽 10번마다 장작 8배','Every 10th perfect: 8× logs']},
+ {n:['불','Fire'],c:'#c81e1e',d:['불이 50% 더 빨리 붙어요','Axe heats up 50% faster'],say:['불붙은 동안 직원 2.5배','Crew works 2.5× while burning']},
+ {n:['직원','Crew'],c:'#1d6fb8',d:['직원 속도 +30%','Crew speed +30%'],say:['15초마다 황금나무를 배달','Crew splits a Golden Tree every 15s']},
+ {n:['희귀목','Rare Wood'],c:'#8a5a00',d:['황금나무 1.5배, 초희귀 2배','1.5× Golden Trees, 2× ultra-rares'],say:['황금나무를 가르면 4초 점화','Golden Trees light the axe for 4s']},
+ {n:['장사','Trade'],c:'#187a4b',d:['주문마다 마을 목표 2%도 차요','Each order also fills 2% of the goal'],say:['주문마다 장작값 +8%','Each order: wood prices +8%']},
  {n:['만능','All-round'],c:'#5b4a8a',d:['',''],say:['','']}];
 const TIER=[['은','Silver'],['금','Gold'],['무지개','Prism']];
 const AUG={
@@ -290,9 +290,9 @@ const has1=k=>S.aug.includes(k),owned=i=>S.aug.filter(k=>AUG[k].f===i).length,fa
 const allMul=()=>has1('omni')?1.1:1;
 const handMul=()=>allMul()*(has1('boss')?.5:1)*(has1('blaze')&&hot<=0?.7:1)*(has1('grain')?1.5:1),burnMul=()=>has1('blaze')?7:3;
 const goldMul=()=>(1+.1*S.town[4])*(has1('midas')?3:1)*(fam(3)>1?1.5:1);
-const staffMul=()=>allMul()*(1+.08*S.town[1])*(1+(has1('snack')?Math.min(1.5,Math.floor(combo/10)*.15):0)+(fam(2)>1?.3:0)+(has1('sync')?.01*S.crew.reduce((a,c)=>a+c,0):0))*(has1('boss')?2.5:1)*(fam(1)>2&&hot>0?2:1);
-const heatMul=j=>(j===0&&has1('match')?3:1)*(fam(1)>1?1.3:1),orderMul=()=>(has1('loyal')?2:1)*(fam(4)>1?1.5:1);
-const haulMul=()=>fam(2)>2?5/3:1; /* 자리를 비운 동안은 황금나무 대신 같은 양을 고르게 준다 */
+const staffMul=()=>allMul()*(1+.08*S.town[1])*(1+(has1('snack')?Math.min(1.5,Math.floor(combo/10)*.15):0)+(fam(2)>1?.3:0)+(has1('sync')?.01*S.crew.reduce((a,c)=>a+c,0):0))*(has1('boss')?2.5:1)*(fam(1)>2&&hot>0?2.5:1);
+const heatMul=j=>(j===0&&has1('match')?3:1)*(fam(1)>1?1.5:1),orderMul=()=>has1('loyal')?2:1;
+const HAUL=7,haulMul=()=>fam(2)>2?1+HAUL/15:1; /* 자리를 비운 동안은 황금나무 대신 같은 양을 고르게 준다 */
 /* 보답만큼 겨울도 길어진다. 첫 겨울은 짧게 */
 const GM=w=>w===1?1.4:2;
 /* ---------- 마을 투자: 돈으로 짓고, 겨울이 바뀌어도 남는다. c 첫 값(한 단계마다 3.2배), e 한 단계의 효과 ---------- */
@@ -323,7 +323,7 @@ const DEXR=[1,3,8,20,50],steps=k=>WOOD[k].odd?DEXR:DEX;
 const dexLv=k=>steps(k).filter(v=>(S.dex[k]||0)>=v).length;
 const dexAll=()=>Object.keys(WOOD).reduce((a,k)=>a+dexLv(k),0);
 const seasonI=()=>{const q=Math.floor(S.time/YEAR);return rule()===2?(q%2?3:[0,1,2][(q>>1)%3]):q%4};
-const price=()=>10*SEASON[seasonI()].m*(1+.25*S.perk[1])*(1+.04*dexAll())*(has1('whale')?.7:1)*allMul()*(1+.05*S.town[3])*(fam(4)>2?1+.05*S.deal:1);
+const price=()=>10*SEASON[seasonI()].m*(1+.25*S.perk[1])*(1+.04*dexAll())*(has1('whale')?.7:1)*allMul()*(1+.05*S.town[3])*(fam(4)>2?1+.08*S.deal:1);
 const tier=()=>Math.min(4,Math.floor(S.axeLv/10));
 const axePow=(l=S.axeLv)=>{const t=Math.min(4,Math.floor(l/10));return TIERS[t].p*(1+.16*(l-t*10))*(1+.4*S.perk[0])};
 /* 겨울이 지날수록 쇠값도 오른다. 새 도끼로 넘어갈 때는 6배 */
@@ -338,13 +338,13 @@ const comboMul=c=>1+Math.min(c,has1('breath')?150:50)*.1;
 const emberGain=()=>12+S.winter*6+Math.min(20,Math.floor(S.best/5));
 function add(n,mult){n=Math.min(n,goal()-S.done);const m=n*price()*mult;S.done+=n;S.life.logs+=n;S.money+=m;return m}
 /* 판정 → 보상. 콤보가 수익과 수량을 함께 키운다 */
-function judge(acc,hot){return hot||acc>=(fam(0)>1?.89:.93)?0:acc>=.83?1:acc>=.62?2:3}
+function judge(acc,hot){return hot||acc>=(fam(0)>1?.9:.93)?0:acc>=.83?1:acc>=.62?2:3}
 const JUDGE=[{n:['완벽!','Perfect!'],m:3,c:'#ffd21f'},{n:['훌륭해','Great'],m:2,c:'#5ff0a0'},{n:['그럭저럭','Okay'],m:.7,c:'#8fd6ff'},{n:['삐끗','Oops'],m:.15,c:'#ff6a5c'}];
 [TIERS,CREW,SEASON,HOUSE,WOOD,RULE,PERK,GOALS,JUDGE,FAM,AUG,TOWN].forEach(bi);
 function reward(j,combo,wood,hot,big){
  const m=JUDGE[j].m,cm=comboMul(combo),w=WOOD[wood].m*(wood==='knot'&&rule()===1?2:1)*(rule()===4?1.5:1);
  const logs=(j===3?1:axePow()*Math.sqrt(cm)*(hot?burnMul():1)*handMul())*(j===0&&has1('purist')?5:1)
-  *(wood==='knot'&&has1('knots')?3:1)*(wood==='gold'?has1('midas')?5:has1('eye')?3:1:has1('midas')?.7:1)*(big?10:1);
+  *(wood==='knot'&&has1('knots')?3:1)*(wood==='gold'?has1('midas')?5:has1('eye')?3:1:has1('midas')?.7:1)*(big?8:1);
  S.xp+=m*m*Math.sqrt(cm);
  return add(logs,m*cm*w*(1+.03*(level()-1)));
 }
@@ -554,7 +554,7 @@ async function orderAd(){const o=offer;if(!o||adBusy)return;const r=await watch(
  if(r==='rewarded'){offer=null;S.money+=o.pay;save();toast(_('한 번 더! +','Doubled! +')+won(o.pay));coin()}
  else{if(r==='failed')offer=null;toast(r==='dismissed'?_('끝까지 봐야 받을 수 있어요','Watch to the end to get it'):_('지금은 볼 광고가 없어요','No ad available right now'))}hud()}
 let more=0;
-function goldFire(){if(hot<=0)ignite();else if(more<20){more++;hot+=1}} /* 희귀목 3개: 한 번 붙은 불은 20초까지만 늘어난다 */
+function goldFire(){if(hot<=0){const f=fever;ignite();fever=f;hot=Math.min(4,burnT())}else if(more<8){more++;hot+=1}} /* 희귀목 3개: 짧은 불. 모아 둔 불 게이지는 그대로고, 한 번 붙으면 8초까지만 늘어난다 */
 function ignite(){fever=0;more=0;hot=burnT();S.life.fever++;chain=loot=0;ev('fever');toast(_('불붙은 도끼! 어떻게 베어도 완벽','Axe on fire! Every cut is perfect'));tone(120,900,.5,0,'sawtooth',.12);hud()}
 
 /* ---------- 진행 ---------- */
@@ -564,7 +564,7 @@ function daily(){if(!S.daily||S.daily.day!==today()){const p=[...DAILY.keys()].s
 function ev(k,n=1){
  daily().q.forEach(q=>{const d=DAILY[q.i];if(d[0]===k)q.n=k==='combo'?Math.max(q.n,n):q.n+n});
  if(order&&order.k===k){order.got=k==='combo'?Math.max(order.got,n):order.got+n;
-  if(order.got>=order.need){const r=order.pay*(quick()?10:1);S.money+=r;S.life.order++;S.deal++;if(has1('whale'))add(goal()*.03,1);order=null;wait=50;ev('order');toast(_('주문 완료! +','Order done! +')+won(r));coin();if(adOn('order'))offer={pay:r,t:15}}}
+  if(order.got>=order.need){const r=order.pay*(quick()?10:1);S.money+=r;S.life.order++;S.deal++;const fill=(has1('whale')?.03:0)+(fam(4)>1?.02:0);if(fill)add(goal()*fill,1);order=null;wait=50;ev('order');toast(_('주문 완료! +','Order done! +')+won(r));coin();if(adOn('order'))offer={pay:r,t:15}}}
 }
 const quick=()=>has1('tip')&&!!order&&order.t>=order.max/2;
 function newOrder(){const s=Math.floor(Math.random()*3),b=Math.min(6,S.winter);order=[{k:'perfect',need:5+b,t:35,say:_('완벽하게','perfect splits')},{k:'cut',need:22+b,t:30,say:_('빠르게','quick swings')},{k:'combo',need:Math.max(8,combo+8),t:35,say:_('콤보로','combo')}][s];order.max=order.t;order.got=0;
@@ -782,8 +782,11 @@ let dirty=true,raised=-1;
 const TABS=[['work','작업장','Work'],['town','마을','Village'],['quest','할 일','Tasks'],['dex','도감','Trees'],['perk','불씨','Embers']];
 $('tabs').innerHTML=TABS.map(t=>`<button role="tab" id="t-${t[0]}"></button>`).join('');
 TABS.forEach(t=>$('t-'+t[0]).onclick=()=>{tab=t[0];draw();$('pane').scrollTop=0});
+const MORE={logs:{m:4},perfect:{m:1.6},best:{a:50},fever:{m:1.6},gold:{m:1.8},order:{m:1.7},winter:{a:5}};
+const neat=n=>{const p=Math.pow(10,Math.max(0,Math.floor(Math.log10(n))-1));return Math.round(n/p)*p};
+const goalAt=(g,s)=>{const n=g.v.length,l=g.v[n-1],q=MORE[g.k],i=s-n+1;return s<n?g.v[s]:q.a?l+q.a*i:neat(l*Math.pow(q.m,i))};
 const goalStep=g=>S.claim[g.k]||0,goalVal=g=>S.life[g.k]||0;
-const goalReady=g=>goalStep(g)<g.v.length&&goalVal(g)>=g.v[goalStep(g)];
+const goalReady=g=>goalVal(g)>=goalAt(g,goalStep(g));
 const dayReady=q=>!q.ok&&q.n>=DAILY[q.i][2];
 const bulk=i=>{const room=MAXC-S.crew[i];if(amt===1||!room)return Math.min(1,room);if(amt===10)return Math.min(10,room);let n=1;while(n<room&&crewCost(i,n+1)<=S.money)n++;return n};
 const buy=(id,top,main)=>`<button class="buy" data-b="${id}"><small>${top}</small><span>${main}</span></button>`;
@@ -804,8 +807,8 @@ function draw(){
  }else if(tab==='quest'){
   const d=daily();
   h=`<div class="sec">${_('오늘 할 일','Today')}<span>${_('하나에 불씨 2개','2 embers each')}</span></div>`+d.q.map((q,i)=>{const[,n,v]=DAILY[q.i];return`<div class="r"><span class="em">${flame}</span><div><h3>${n[EN?1:0].replace('{}',v)}</h3><p>${Math.min(q.n,v)} / ${v}</p><div class="pips"><i style="--w:${Math.min(1,q.n/v)*100}%"></i></div></div>${q.ok?buy('x','',_('받음','Done')):buy('d'+i,_('불씨 2','2 embers'),_('받기','Claim'))}</div>`}).join('')+
-  `<div class="sec">${_('출근 도장','Stamps')}<span>${_('7개마다 불씨 10개. 쉬어도 안 사라져요','10 embers per 7. They never reset')}</span></div><div class="stamps">${Array.from({length:7},(_,i)=>`<i class="${i<(S.stamps%7||(S.stamps&&d.stamp?7:0))?'on':''}"></i>`).join('')}</div><div class="sec">${_('평생 목표','Lifetime goals')}<span>${_('단계마다 불씨 3개부터','3+ embers per step')}</span></div>`+
-  GOALS.map((g,i)=>{const s=goalStep(g),v=g.v[Math.min(s,g.v.length-1)],x=goalVal(g),done=s>=g.v.length;return`<div class="r"><span class="em">${flame}</span><div><h3>${g.n}<small>${s}/${g.v.length}${_('단계','')}</small></h3><p>${f(x)} / ${f(v)}</p><div class="pips"><i style="--w:${Math.min(1,x/v)*100}%"></i></div></div>${done?buy('x','',_('달성','Done')):buy('g'+i,_('불씨 '+(3+s*2),(3+s*2)+' embers'),_('받기','Claim'))}</div>`}).join('');
+  `<div class="sec">${_('출근 도장','Stamps')}<span>${_('7개마다 불씨 10개. 쉬어도 안 사라져요','10 embers per 7. They never reset')}</span></div><div class="stamps">${Array.from({length:7},(_,i)=>`<i class="${i<(S.stamps%7||(S.stamps&&d.stamp?7:0))?'on':''}"></i>`).join('')}</div><div class="sec">${_('평생 목표','Lifetime goals')}<span>${_('끝없이 이어지고 보상도 커져요','They never end, and rewards grow')}</span></div>`+
+  GOALS.map((g,i)=>{const s=goalStep(g),v=goalAt(g,s),x=goalVal(g);return`<div class="r"><span class="em">${flame}</span><div><h3>${g.n}<small>${_((s+1)+'단계','Step '+(s+1))}</small></h3><p>${f(x)} / ${f(v)}</p><div class="pips"><i style="--w:${Math.min(1,x/v)*100}%"></i></div></div>${buy('g'+i,_('불씨 '+(3+s*2),(3+s*2)+' embers'),_('받기','Claim'))}</div>`}).join('');
  }else if(tab==='dex'){
   const cell=([k,w])=>{const n=S.dex[k]||0,l=dexLv(k),st=steps(k);return`<button class="d ${w.odd?'odd':''} ${n?'':'no'} ${n&&!S.look[k]?'new':''}" data-w="${k}"><img src="${ART[k]}" alt=""><b>${n?w.n:'???'}</b>${n?`${_(l+'단계','Rank '+l)}<br>${f(n)}${l<5?' / '+f(st[l]):''}${_('개','')}`:w.odd?'':w.tip||(w.h?_(HOUSE[w.h-1].n+'에 불을 켜면 나와요','Light '+HOUSE[w.h-1].n):_('곧 만나요','Soon'))}${w.odd?`${n?'<br>':''}${_('확률 '+w.odd+'%',w.odd+'% chance')}`:''}</button>`},all=Object.entries(WOOD);
   h=`<div class="sec"><div>${_('나무 도감','Tree collection')}<br><span>${_('1단계마다 장작값 +4%, 지금','Wood price +4% per rank, now')} +${dexAll()*4}%</span></div></div><div class="dex">${all.filter(x=>!x[1].odd).map(cell).join('')}</div><div class="sec"><div>${_('초희귀 나무','Ultra-rare trees')}<br><span>${_(`첫 발견에 불씨 3개. ${PITY}번 안에 하나는 꼭 나와요`,`3 embers on first find. One is guaranteed within ${PITY} logs`)}</span></div></div><div class="dex">${all.filter(x=>x[1].odd).map(cell).join('')}</div>`;
@@ -965,7 +968,7 @@ class Game extends Phaser.Scene{
  hit(k){
   const fire=hot>0,L=k?this.h:this.w,cut=fire?0:k?this.side:this.mid,acc=1-Math.abs(cut)/(L/2),wood=this.wood,x=this.x,y=this.y,w=this.w,h=this.h,log=this.log;
   this.log=null;const had=S.done,{j,m,big,broke}=chop(acc,wood),J=JUDGE[j],q=Phaser.Math.Clamp(.5+cut/L,.06,.94),pct=Math.round(q*100),tr=TIERS[tier()];
-  this.say(big?_('10배!','×10!'):J.n,big?'#ff8ad0':fire&&chain%2?'#ff9a3c':J.c,fire?46+Math.min(8,chain):j===0?50:j===1?42:34,broke?_('콤보가 끊겼어요','Combo lost'):fire?`${_(chain+'연타','×'+chain)}   +${won(m)}`:`${pct}:${100-pct}   +${won(m)}`);
+  this.say(big?_('8배!','×8!'):J.n,big?'#ff8ad0':fire&&chain%2?'#ff9a3c':J.c,fire?46+Math.min(8,chain):j===0?50:j===1?42:34,broke?_('콤보가 끊겼어요','Combo lost'):fire?`${_(chain+'연타','×'+chain)}   +${won(m)}`:`${pct}:${100-pct}   +${won(m)}`);
   const src=log.frame,T=src.realWidth,U=src.realHeight,far=j===0?170:120;
   [[0,q,-1],[q,1,1]].forEach(([a,b,d])=>{
    const o=(a+b)/2,H=h*1.04,C=this.add.container(k?x:x+(o-.5)*w,k?y+(o-.5)*H:y).setDepth(5),i=this.add.image(0,0,wood).setDisplaySize(w,H),s=w*(WOOD[wood].cut?.24:.13);
@@ -1035,7 +1038,7 @@ setInterval(()=>{
  if(zz&&gap<=90){const dt=Math.min(61,gap),h=axePow()*.4*(has1('boss')?.5:1);S.time+=dt;S.xp+=dt*.3;carry+=(rate()*haulMul()+h)*dt;const n=Math.floor(carry);if(n){carry-=n;add(n,.5)}houses();if(S.done>=goal()){finish();return}if(++tick%5===0){if(S.auto)autoBuy();dim()}if(tick%25===0)save();return}
  if(gap>60){if(zz)awake();away(gap);return}if($('modal').firstChild)return;
  const dt=Math.min(1,gap);S.time+=dt;carry+=rate()*dt;const n=Math.floor(carry);if(n){carry-=n;add(n,.5)}
- if(fam(2)>2&&rate()>0&&(haul+=dt)>=15){haul=0;const a=S.done;add(rate()*10,2);if(scene)scene.bring(S.done-a);tone(1000,1600,.25,0,'sine',.1);if(fam(3)>2)goldFire()}
+ if(fam(2)>2&&rate()>0&&(haul+=dt)>=15){haul=0;const a=S.done;add(rate()*HAUL,2);if(scene)scene.bring(S.done-a);tone(1000,1600,.25,0,'sine',.1);if(fam(3)>2)goldFire()}
  if(hot>0){hot=Math.max(0,hot-dt);if(!hot)fireOut()}
  if(offer&&(offer.t-=dt)<=0)offer=null;
  if(order){order.t-=dt;if(order.t<=0){order=null;wait=40;toast(_('이장님이 그냥 돌아가셨어요','The chief went home empty-handed'))}}else if((wait-=dt*orderMul())<=0)newOrder();
