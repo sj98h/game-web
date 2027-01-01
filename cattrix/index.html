@@ -7,11 +7,15 @@ window.requestAnimationFrame=f=>{const id=++n;off?q.set(id,f):run(id,f);return i
 window.cancelAnimationFrame=id=>{q.delete(id);if(live.has(id)){caf(live.get(id));live.delete(id)}};
 const hid=Object.getOwnPropertyDescriptor(Document.prototype,'hidden').get,vis=Object.getOwnPropertyDescriptor(Document.prototype,'visibilityState').get;
 Object.defineProperty(document,'hidden',{get:()=>off||hid.call(document)});Object.defineProperty(document,'visibilityState',{get:()=>off?'hidden':vis.call(document)});
-const tell=()=>document.dispatchEvent(new Event('visibilitychange'));
-window.OSHost={pause(){if(off)return;off=true;tell()},resume(){if(!off)return;off=false;tell();const w=q;q=new Map();w.forEach((f,id)=>run(id,f))},exit(){this.pause();dispatchEvent(new Event('pagehide'))}}})()</script><script type="module">
+let mine=false,bg=false;const tell=()=>{mine=true;document.dispatchEvent(new Event('visibilitychange'));mine=false};
+/* 브라우저에서는 SDK도 visibilityState를 보고 resume을 보낸다. 우리가 '숨김'으로 바꿔 둔 값을 읽으면 영영 안 풀리니, 진짜로 돌아왔을 때 먼저 푼다 */
+document.addEventListener('visibilitychange',()=>{if(!mine&&off&&bg&&!hid.call(document))OSHost.resume()});
+/* 화면을 만질 수 있으면 멈춰 있을 이유가 없다 */
+document.addEventListener('pointerdown',()=>{if(off&&!hid.call(document))OSHost.resume()},true);
+window.OSHost={pause(e){bg=!e||!e.reason||e.reason==='background';if(off)return;off=true;tell()},resume(){if(!off)return;off=false;tell();const w=q;q=new Map();w.forEach((f,id)=>run(id,f))},exit(){this.pause();dispatchEvent(new Event('pagehide'))}}})()</script><script type="module">
 import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js";
 const sdk=createSDK();
-sdk.on('pause',()=>OSHost.pause());
+sdk.on('pause',e=>OSHost.pause(e));
 sdk.on('resume',()=>OSHost.resume());
 sdk.on('exit',()=>OSHost.exit());
 sdk.onBackPressed(()=>false);
