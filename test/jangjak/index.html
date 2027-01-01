@@ -102,6 +102,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 #tabs{display:grid;grid-template-columns:repeat(5,1fr);padding:10px 12px 0;gap:4px;background:var(--red2)}
 #tabs button{font:900 16px/1 var(--g);color:#ffd8cf;height:44px;border-radius:12px 12px 0 0;position:relative}
 #tabs [aria-selected=true]{background:var(--red);color:#fff}
+#inv{position:relative}#inv::after{content:'';position:absolute;top:-5px;right:-3px;width:16px;height:16px;border-radius:50%;background:var(--red);border:3px solid #fff}
 #tabs .dot::after{content:'';position:absolute;top:5px;right:4px;width:10px;height:10px;border-radius:50%;background:var(--yel)}
 #pane{overflow-y:auto;overscroll-behavior:contain;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px;align-content:start;scrollbar-width:thin;scrollbar-color:#ffffff80 transparent}
 .r{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--paper);border-radius:16px;padding:14px}
@@ -588,11 +589,13 @@ function ev(k,n=1){
 const quick=()=>has1('tip')&&!!order&&order.t>=order.max/2;
 function newOrder(){const s=Math.floor(Math.random()*3),b=Math.min(6,S.winter);order=[{k:'perfect',need:5+b,t:35,say:_('완벽하게','perfect splits')},{k:'cut',need:22+b,t:30,say:_('빠르게','quick swings')},{k:'combo',need:Math.max(8,combo+8),t:35,say:_('콤보로','combo')}][s];order.max=order.t;order.got=0;
  order.pay=Math.max(200,rate()*price()*30+axePow()*price()*90)*(has1('loyal')?2:1)*(1+.15*S.town[2])}
-function fireOut(){if(chain>1&&scene){scene.say(_(chain+'연타!',chain+' in a row!'),'#ff9a3c',50,_('불붙은 도끼로 +','Burning axe +')+won(loot));[784,1047,1319,1568].forEach((x,i)=>tone(x,x,.35,i*.06,'triangle',.16))}chain=loot=0}
+/* 잔불: 불이 꺼진 줄 모르고 계속 그은 손은 콤보를 끊지 않는다. 꺼진 뒤 1초, 손을 안 떼고 긋던 중이면 뗄 때까지(길어도 2.5초) */
+let ash=0,held=false;const ashy=()=>{const t=performance.now()-ash;return ash>0&&(t<1000||held&&t<2500)};
+function fireOut(){ash=performance.now();held=!!(scene&&scene.input.activePointer.isDown);if(chain>1&&scene){scene.say(_(chain+'연타!',chain+' in a row!'),'#ff9a3c',50,_('불붙은 도끼로 +','Burning axe +')+won(loot));[784,1047,1319,1568].forEach((x,i)=>tone(x,x,.35,i*.06,'triangle',.16))}chain=loot=0}
 function houses(){while(S.house<5&&S.done>=HOUSE[S.house].at*goal()-1e-6){const h=HOUSE[S.house];S.house++;S.embers++;if(S.house<5)S.pick++;if(scene)scene.litUp(S.house-1);const w=Object.values(WOOD).find(x=>x.h===S.house&&!x.tip);toast(_(h.n+'에 불이 켜졌어요. 불씨 +1',h.n+' is lit. +1 ember'));if(S.pick&&S.house<5)toast(_('보답이 왔어요. 작업장에서 골라 보세요','A gift arrived. Pick it in Work'));if(w&&S.winter===1)toast(_('이제 '+w.n+'도 들어와요','Now delivering '+w.n));[392,523,659,784].forEach((x,i)=>tone(x,x,.3,i*.09,'sine',.15));dirty=true}}
 function chop(acc,wood){
  const isHot=hot>0,j=judge(acc,isHot),prev=combo;
- combo=has1('purist')&&j>0?0:j<2?combo+1:Math.floor(combo*.15*S.perk[3]);
+ const keep=!isHot&&prev>0&&(j>1||j>0&&has1('purist'))&&ashy();combo=keep?prev:has1('purist')&&j>0?0:j<2?combo+1:Math.floor(combo*.15*S.perk[3]);
  const big=j===0&&fam(0)>2&&++S.pf%10===0;pure=j===0?pure+1:0;
  S.swipes++;S.best=Math.max(S.best,combo);S.life.best=Math.max(S.life.best,combo);
  if(!S.met[wood])S.met[wood]=today();const o=dexLv(wood);S.dex[wood]=(S.dex[wood]||0)+1;if(WOOD[wood].odd){toast(WOOD[wood].say);if(S.dex[wood]===1){const e=WOOD[wood].ult?15:3;S.embers+=e;toast(_('첫 발견! 불씨 +'+e+'. 도감에서 자랑해 보세요','First find! +'+e+' embers. Show it off in Trees'))}}if(dexLv(wood)>o)toast(_(WOOD[wood].n+' 도감 '+dexLv(wood)+'단계. 장작값 +4%',WOOD[wood].n+' rank '+dexLv(wood)+'. Wood price +4%'));
@@ -603,7 +606,7 @@ function chop(acc,wood){
  if(wood==='gold'&&fam(3)>2)goldFire();
  if(isHot){chain++;loot+=m}crack(j);hud();const e=$('cn');if(!calm){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
  houses();if(S.done>=goal())finish();
- return{j,m,big,broke:prev>=8&&combo<prev};
+ return{j,m,big,keep,broke:prev>=8&&combo<prev};
 }
 function away(sec){const cap=(2+2*S.perk[6])*3600,t=Math.min(sec,cap),r=(combo=0,rate()*haulMul());if(t<60||r<=0||S.end)return;
  const n=Math.min(r*t*.5,goal()*.15,Math.max(0,goal()*.95-S.done));if(n<1)return;const m=add(n,.5);houses();
@@ -909,7 +912,7 @@ class Game extends Phaser.Scene{
   this.shade=this.add.ellipse(0,0,10,10,0x160a24,.25).setDepth(2);
   this.guide=this.add.graphics().setDepth(5);
   this.layout();this.weather();
-  this.input.on('pointerdown',p=>{this.start(p);this.trail=[]});this.input.on('pointermove',p=>this.move(p));this.input.on('pointerup',()=>this.last=null);
+  this.input.on('pointerdown',p=>{this.start(p);this.trail=[]});this.input.on('pointermove',p=>this.move(p));this.input.on('pointerup',()=>{this.last=null;held=false});
   scene=this;if(playing)this.spawn();else this.show(false);
  }
  layout(){const W=this.W=$('cv').clientWidth,H=this.H=$('cv').clientHeight,s=Math.max(W,H)/1000;
@@ -998,8 +1001,8 @@ class Game extends Phaser.Scene{
   e.style.bottom=this.H-(this.by-this.h)+8+'px';e.replaceChildren(d);clearTimeout(this.st);this.st=setTimeout(()=>d.remove(),1000)}
  hit(k){
   const fire=hot>0,L=k?this.h:this.w,cut=fire?0:k?this.side:this.mid,acc=1-Math.abs(cut)/(L/2),wood=this.wood,x=this.x,y=this.y,w=this.w,h=this.h,log=this.log;
-  this.log=null;const had=S.done,{j,m,big,broke}=chop(acc,wood),J=JUDGE[j],q=Phaser.Math.Clamp(.5+cut/L,.06,.94),pct=Math.round(q*100),tr=TIERS[tier()];
-  this.say(big?_('8배!','×8!'):J.n,big?'#ff8ad0':fire&&chain%2?'#ff9a3c':J.c,fire?46+Math.min(8,chain):j===0?50:j===1?42:34,broke?_('콤보가 끊겼어요','Combo lost'):fire?`${_(chain+'연타','×'+chain)}   +${won(m)}`:`${pct}:${100-pct}   +${won(m)}`);
+  this.log=null;const had=S.done,{j,m,big,keep,broke}=chop(acc,wood),J=JUDGE[j],q=Phaser.Math.Clamp(.5+cut/L,.06,.94),pct=Math.round(q*100),tr=TIERS[tier()];
+  this.say(big?_('8배!','×8!'):J.n,big?'#ff8ad0':fire&&chain%2?'#ff9a3c':J.c,fire?46+Math.min(8,chain):j===0?50:j===1?42:34,broke?_('콤보가 끊겼어요','Combo lost'):keep?_('잔불 덕에 콤보 유지','Embers saved your combo'):fire?`${_(chain+'연타','×'+chain)}   +${won(m)}`:`${pct}:${100-pct}   +${won(m)}`);
   const src=log.frame,T=src.realWidth,U=src.realHeight,far=j===0?170:120;
   [[0,q,-1],[q,1,1]].forEach(([a,b,d])=>{
    const o=(a+b)/2,H=h*1.04,C=this.add.container(k?x:x+(o-.5)*w,k?y+(o-.5)*H:y).setDepth(5),i=this.add.image(0,0,wood).setDisplaySize(w,H),s=w*(WOOD[wood].cut?.24:.13);
