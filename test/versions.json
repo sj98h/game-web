@@ -10,5 +10,9 @@
  "knead-sushi": {
   "version": "0.1.0-test.4",
   "date": "2027-01-01"
+ },
+ "migirok": {
+  "version": "0.1.0-test.2",
+  "date": "2027-01-02"
  }
 }
