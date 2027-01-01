@@ -73,7 +73,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 #rail i{display:block;height:100%;width:100%;border-radius:4px;background:var(--yel);transform-origin:0 50%}
 #rail s{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#6a5c80;border:3px solid var(--ink)}
 #rail s.on{background:var(--yel)}
-.bx{position:absolute;top:50%;width:38px;height:38px;margin:-21px 0 0 -19px;padding:4px;pointer-events:none;z-index:1}.bx.box{pointer-events:auto}.bx.box::after{content:'';position:absolute;inset:-5px}.bx img{display:block;width:28px;height:28px;margin:1px;filter:drop-shadow(0 0 0 var(--ink)) drop-shadow(0 2px 0 var(--ink))}.bx.open img{width:26px;height:26px;margin:3px 2px}
+.bx{position:absolute;top:50%;width:38px;height:38px;margin:-21px 0 0 -19px;padding:4px;pointer-events:none;z-index:1}.bx.box{pointer-events:auto}.bx.box::after{content:'';position:absolute;inset:-5px}.bx img{display:block;width:28px;height:28px;margin:1px;filter:drop-shadow(0 0 0 var(--ink)) drop-shadow(0 2px 0 var(--ink))}.bx.open img{filter:grayscale(1) brightness(1.12) drop-shadow(0 2px 0 var(--ink));width:26px;height:26px;margin:3px 2px}
 #tip{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff3a0;opacity:0}
 #road p{margin:12px 0 0;display:flex;justify-content:space-between;font-size:15px}#road .t{-webkit-text-stroke-width:4px}
 #judge{left:52px;right:100px;z-index:4;text-align:center}#judge>div{display:inline-block;animation:say 1s ease-out both}#judge b{display:block;font-weight:400}#judge span{display:block;font-size:17px;margin-top:8px;-webkit-text-stroke-width:5px}
@@ -143,6 +143,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 .card header{background:var(--red);color:#fff;padding:20px 18px 18px}.card h2{font:34px/1.1 var(--f);margin:0}.card header p{margin:6px 0 0;font-weight:700}
 .card section{padding:16px 18px 18px;display:grid;gap:12px}
 .card dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}.card dt{font-size:13px;color:var(--ink2)}.card dd{margin:0;font:22px/1.1 var(--f)}
+.news{list-style:none;margin:0;padding:0;display:grid;gap:14px;text-align:left}.news li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:14px;align-items:center}.news li>*:first-child{width:50px;height:50px;object-fit:contain}.news li>span:last-child{font-size:14px;line-height:1.4;color:var(--ink2);word-break:keep-all}.news b{display:block;font:900 17px/1.25 var(--g);color:var(--ink);margin-bottom:2px}.fl3{display:grid;place-items:center}
 .note{background:#fff3c4;border-radius:12px;padding:11px;font-size:14px;margin:0}.note b{font-weight:900}
 .go{height:58px;border-radius:16px;background:var(--yel);box-shadow:inset 0 -6px 0 var(--yel2);font:22px/1 var(--f);padding:0 26px 5px;width:100%;color:var(--ink)}.go:active{box-shadow:none;transform:translateY(4px)}
 .sub{height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;width:100%}
@@ -869,7 +870,7 @@ function boxes(){if(S.end&&boxed)return;const n=Math.min(4,S.house),now=[0,1,2,3
   if(v==='box'){const r=b.getBoundingClientRect(),e=document.querySelectorAll('.h')[i].querySelector('.gl').getBoundingClientRect(),q=$('stage').getBoundingClientRect(),x=Math.max(q.left+30,Math.min(q.right-30,e.left+e.width/2))-r.left-r.width/2,y=e.top+e.height/2-r.top-r.height/2;
    g.animate([{transform:`translate(${x}px,${y}px) scale(.3)`,opacity:0},{transform:`translate(${x}px,${y-46}px) scale(2.1) rotate(-10deg)`,opacity:1,offset:.3,easing:'ease-in'},{transform:'scale(1.5,.6)',offset:.72},{transform:'scale(.85,1.3) translateY(-5px)',offset:.84},{transform:'none'}],{duration:1150,delay:150,fill:'backwards'});
    setTimeout(()=>{tone(700,1050,.14,0,'sine',.14);puff(b)},980)}
-  else{g.animate([{transform:'scale(1.3,.7)'},{transform:'scale(2.2) rotate(8deg)',offset:.35},{transform:'scale(1.9) rotate(-6deg)',offset:.6},{transform:'none'}],{duration:800,easing:'ease-out'});puff(b);setTimeout(()=>puff(b),180)}})}
+  else{g.animate([{transform:'scale(1.3,.7)'},{transform:'scale(2.2) rotate(8deg)',offset:.35},{transform:'scale(1.9) rotate(-6deg)',offset:.6},{transform:'none'}],{duration:800,easing:'ease-out'});g.animate([{filter:'grayscale(0) drop-shadow(0 2px 0 #23143a)'},{filter:'grayscale(0) drop-shadow(0 2px 0 #23143a)',offset:.65},{filter:'grayscale(1) brightness(1.12) drop-shadow(0 2px 0 #23143a)'}],{duration:1300});puff(b);setTimeout(()=>puff(b),180)}})}
 function puff(b){if(!scene||calm||b.hidden)return;const r=b.getBoundingClientRect(),q=$('stage').getBoundingClientRect(),x=r.left-q.left+r.width/2,y=r.top-q.top+r.height/2;for(const c of[0xffcf1f,0xff4f7a,0xffffff])scene.spark.setParticleTint(c).emitParticleAt(x,y,7)}
 function hud(){
  const st=$('stage'),si=seasonI();
@@ -1093,6 +1094,18 @@ function words(){const d=document.documentElement;d.lang=EN?'en':'ko';document.b
  $('hotad').innerHTML=`<span>${_('광고','AD')}</span>`;$('hotad').setAttribute('aria-label',_('광고 보고 도끼에 불붙이기','Watch an ad to light the axe'));$('me').setAttribute('aria-label',_('프로필','Profile'));$('cog').setAttribute('aria-label',_('메뉴','Menu'));$('temp').setAttribute('aria-label',_('도끼 온도','Axe heat'));lobby()}
 function setLang(v){EN=v;try{localStorage.setItem(LKEY,v?'en':'ko')}catch(e){}words();tq=[];$('toast').replaceChildren();if(order)order.say=order.k==='perfect'?_('완벽하게','perfect splits'):order.k==='cut'?_('빠르게','quick swings'):_('콤보로','combo');draw();hud()}
 document.body.classList.add('lob');words();
+/* ---------- 업데이트 소식: 하던 사람이 새 판에 처음 들어왔을 때 한 번만. 알릴 것이 있는 판에서만 NEWS를 바꾼다 ----------
+   저장(S)에 적으면 마지막 접속 시각이 바뀌어 자리 비운 보상이 사라지므로 따로 적는다 */
+const NEWS='0.4.0',NKEY=KEY+'-news';
+function news(){
+ const row=(img,t,d)=>`<li>${img}<span><b>${t}</b>${d}</span></li>`,im=u=>`<img src="${u}" alt="">`;
+ card(_('새로워졌어요','What\'s new'),_('장작좀해 0.4 업데이트','Go Chop Wood 0.4'),`<ul class="news">${
+  row(im(GIFT.box),_('이웃의 보답','Neighbors\' gifts'),_('집에 불을 켤 때마다 셋 중 하나를 골라요. 같은 계열을 모으면 세트가 켜져요.','Light a house, pick one of three. Matching kinds switch on set bonuses.'))}${
+  row(`<svg class="vil on" viewBox="-70 -106 140 112" aria-hidden="true">${BUILD[0](2)}</svg>`,_('내 마을','Your village'),_('번 돈으로 건물을 지어요. 겨울이 바뀌어도 그대로 남아요.','Spend money on buildings. They stay through every winter.'))}${
+  row(im(ART.chicken),_('새 나무 일곱 그루','Seven new trees'),_('바오밥, 떡볶이, 그리고 겨울을 넘겨야 열리는 초희귀 나무.','Baobab, Tteokbokki, and ultra-rares that unlock in later winters.'))}${
+  row(`<span class="fl3">${flame}</span>`,_('끝없는 평생 목표','Endless lifetime goals'),_('목표를 다 깨도 계속 이어져요. 불씨 능력도 더 키울 수 있어요.','Goals never run out, and ember perks go higher.'))}</ul><p class="note" style="word-break:keep-all">${_('다른 앱에 다녀오면 화면이 멈추던 문제도 고쳤어요. 하던 기록은 그대로예요.','Also fixed: the screen freezing after switching apps. Your save is untouched.')}</p><button class="go" data-x>${_('확인','Got it')}</button>`);
+ $('modal').querySelector('[data-x]').onclick=()=>{try{localStorage.setItem(NKEY,NEWS)}catch(e){}shut()}}
+try{if(localStorage.getItem(NKEY)!==NEWS){if(has)news();else localStorage.setItem(NKEY,NEWS)}}catch(e){}
 daily();face2();draw();hud();
 </script>
 
