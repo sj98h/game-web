@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#101515"><title>미기록 · 기록되지 않은 이야기</title>
+<meta name="description" content="인천 꽃뫼길 · 폐유치원 / 기흥 호수 폐허 / 동두천 남산모루 폐촌 · 인천 구월동 지하사우나 · 울산 곡천 개장수 폐가. 실경을 바탕으로 한 가상 미스터리 탐사.">
+<link rel="modulepreload" href="orientation.js">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lobby.css">
+<link rel="stylesheet" href="memory.css">
+<body>
+<div id="fieldCover" hidden role="status" aria-live="polite">
+ <article>
+  <header>현장 조사 기록 <span id="caseStamp">미기록</span></header>
+  <strong id="coverTitle">미기록</strong>
+  <span id="coverStatus">현장 불러오는 중</span>
+ </article>
+</div>
+<script>
+ if(new URLSearchParams(location.search).get('map'))document.getElementById('fieldCover').hidden=false
+</script>
+
+<div id="view"></div><canvas id="rain"></canvas><div id="glass"></div>
+<main id="home" hidden>
+ <header><a class="pill" id="mapBack" href="./#atlas"><span data-icon="left"></span>뒤로가기</a>
+ <button class="pill" id="journal" aria-label="이상현상 수집 기록"><span data-icon="book"></span><span id="progress"></span></button></header>
+ <section id="info">
+ <div class="address"><span data-icon="pin"></span>인천 꽃뫼길 <b></b> 폐유치원 <button id="tag">#천회</button></div>
+ <h1>멈춰버린 9월</h1>
+ <button id="story">“9월 일정은 천회, 단 두 글자였다.” <u>사건 기록</u></button>
+ </section>
+ <div id="desk">
+ <div class="picker"><button id="prev" aria-label="이전 미리보기" data-icon="left"></button><span id="spot" aria-live="polite"></span><button id="next" aria-label="다음 미리보기" data-icon="right"></button></div>
+ <div id="lobbyControls"></div>
+ <div class="actions"><button id="go" disabled>불러오는 중…</button><button id="listen" class="ring" data-icon="head" aria-label="환경음 미리 듣기"></button><button class="ring" id="guide" data-icon="help" aria-label="조작법"></button></div>
+ </div>
+</main>
+<div id="hud" hidden>
+ <div id="look"></div><div id="stick"><i></i></div>
+ <button id="menu" class="ring" data-icon="menu" aria-label="메뉴 열기"></button>
+ <button class="ring" id="torch" data-icon="light" aria-label="손전등"></button>
+</div>
+<div id="visions" aria-hidden="true"><span id="mark"></span></div>
+<button id="found" aria-live="polite" hidden></button>
+<button id="sense" aria-label="현상 다시 보기" hidden><span>↑</span><b>다시 보기</b></button>
+<dialog id="phone">
+ <div class="status"><span>미기록</span><i></i><span data-icon="signal"></span></div>
+ <div class="phoneTop"><div id="clock"></div><div class="loc"><span data-icon="pin"></span><span id="place"></span> · <span id="forecast"></span></div><div id="callLog" hidden></div></div>
+ <div class="apps">
+ <button id="caseApp"><span data-icon="file"></span>사건 기록</button>
+ <button id="bookApp"><span data-icon="book"></span>수집첩 <b id="badge"></b></button>
+ <button id="truthApp"><span data-icon="truth"></span>숨겨진 진실</button>
+ <button id="settingsApp"><span data-icon="adjust"></span>탐사 설정</button>
+ <button id="helpApp"><span data-icon="help"></span>조작법</button>
+ <button id="full"><span data-icon="expand"></span><em id="fullText">전체 화면</em></button>
+ </div>
+ <button id="resume" class="close wide">탐사 계속</button>
+ <button id="exit">지도로 돌아가기</button>
+ <i class="bar"></i>
+</dialog>
+<dialog id="leave" class="sheet"><h2>탐사를 마치고 지도로 돌아갈까?</h2><div class="sheetBody"><p>수집한 기록은 유지돼. 다시 들어오면 진입로에서 출발해.</p><div class="actions"><button class="close">취소</button><button id="quit">지도로 이동</button></div></div></dialog>
+<dialog id="record" class="sheet">
+ <button class="close ring" data-icon="close" aria-label="닫기"></button>
+ <div class="type"><i></i> FIELD ARCHIVE / 01</div>
+ <h2>멈춰버린 9월</h2>
+ <nav id="tabs"><button>사건 기록</button><button>수집첩 <b id="count"></b></button><button>숨겨진 진실</button></nav>
+ <div class="sheetBody" tabindex="0" aria-label="기록 본문">
+ <section id="paper"></section><button id="clues" class="wide">이상현상 단서 보기</button>
+ <section id="collection" hidden><p id="saveNote"></p><div id="items"></div><details id="legacy" hidden><summary>이전 탐사 기록</summary><div></div></details><button class="wide" id="reveal" disabled>숨겨진 진실</button></section>
+ <section id="answer" hidden></section>
+ </div>
+</dialog>
+
+<dialog id="setup" class="sheet" aria-labelledby="setupTitle">
+ <button class="close ring" data-icon="close" aria-label="닫기"></button><div class="type"><i></i> FIELD SETTINGS</div>
+ <h2 id="setupTitle">탐사 설정</h2>
+ <div class="sheetBody" tabindex="0" aria-label="탐사 설정 항목">
+  <div id="fieldControls"></div>
+  <div id="gamePrefs"></div>
+ </div>
+ <div class="actions"><button id="cancelSetup">취소</button><button class="wide" id="done">완료</button></div>
+</dialog>
+<template id="preferences">
+ <button class="setting" id="volume" role="switch">게임 소리<span></span></button>
+ <div class="motionPanel">
+  <div id="motionLabel">연출 효과</div>
+  <div id="motionOptions" role="group" aria-labelledby="motionLabel" aria-describedby="motionHint">
+   <button type="button" value="system">기기 설정 따르기</button>
+   <button type="button" value="full">모든 연출 활성화</button>
+   <button type="button" value="reduce">연출 최소화</button>
+  </div>
+  <small id="motionHint" role="status"></small>
+ </div>
+ <button class="setting" id="signal" role="switch" aria-describedby="motionHint">순간 화면 노이즈<span></span></button>
+ <div class="slider sensitivity">
+  <label for="speed">시점 감도</label>
+  <input id="speed" type="range" min="40" max="180" step="5" aria-label="시점 감도">
+  <output id="speedLabel" for="speed"></output>
+ </div>
+ <small id="notSaved" hidden>이 화면에만 적용했어. 브라우저에서 설정을 저장할 수 없어.</small>
+</template>
+<template id="controls">
+ <div class="settings">
+ <div class="slider"><button data-preset="time" aria-label="낮과 밤 전환"><span data-icon="sun"></span>시간</button><input aria-label="시간" type="range" min="0" max="1439" value="960" data-key="minutes"><output></output></div>
+ <div class="slider"><button data-preset="sky" aria-label="날씨 전환"><span data-icon="cloud"></span>날씨</button><input aria-label="날씨" type="range" min="0" max="200" value="0" data-key="sky"><output></output></div>
+ <div class="modes"><span>이상현상</span><div class="seg"><button>자유 탐사</button><button>미지</button></div></div>
+ <p class="hint" aria-live="polite"></p>
+ </div>
+</template>
+<dialog id="guidebox" class="sheet"><button class="close ring" aria-label="닫기" data-icon="close"></button><div class="type"><i></i> FIELD NOTES</div><h2>탐사 안내</h2><div class="sheetBody" tabindex="0" aria-label="안내 본문">
+<p>왼쪽 이동패드로 걷고 빈 화면을 쓸어 시선을 돌려. 오른쪽 아래 손전등으로 어두운 곳을 비출 수 있어.</p>
+<p>미지에서 화면 밖에 현상이 생기면 화살표가 방향을 알려 줘. 화살표를 누르면 그쪽을 바라봐. 재생이 끝나면 잠시 다시 보기 버튼이 떠.</p>
+<p>왼쪽 위 메뉴를 열면 탐사가 잠시 멈춰. 휴대폰에서 수집첩을 보거나 날씨와 시간을 바꿔 봐. 시간과 날씨 아이콘을 누르면 프리셋이 순서대로 바뀌어.</p>
+<p>미지에서는 단서가 있는 장소에 잠시 머물러 봐. 숨겨진 진실은 미지에서 여섯 단서를 모아야 열려.</p>
+<p>PC에서는 WASD로 이동하고 드래그로 둘러봐. F는 손전등, T는 시간 변경, Esc는 메뉴야.</p>
+<button class="wide" id="replayIntro" hidden>프롤로그 다시보기</button><small>실제 건물을 참고했으며 사건과 등장인물은 허구입니다.</small></div></dialog>
+<script type="module">
+import {landscapeShell} from './orientation.js'
+if(!landscapeShell()){
+ // Start the correct page without making the outer orientation shell load the catalog.
+ const field=new URLSearchParams(location.search).get('map')
+ const preload=(href,as)=>{
+  const link=document.createElement('link')
+  link.rel=as?'preload':'modulepreload'
+  if(as)link.as=as
+  link.href=href
+  document.head.append(link)
+ }
+ for(const m of ['back','scroll','catalog','investigation','ui','records','preferences','memory','sound','foley','fieldAssets'])preload(m+'.js')
+ if(field){
+  preload('main.js')
+  const cover=document.getElementById('fieldCover')
+  try{
+   const {currentCase}=await import('./catalog.js')
+   const entry=currentCase(location.search)
+   if(entry){
+    document.getElementById('caseStamp').textContent='No. '+entry.no
+    document.getElementById('coverTitle').textContent=entry.name+' '+entry.type
+    for(const m of ['world','traces','three','software','mosaic','flashlight','lampDepth'])preload(m+'.js')
+    preload('transcript.js')
+    entry.load().catch(()=>{}) // in parallel with main.js, which handles the error
+    await import('./main.js')
+   }else{
+    cover.hidden=true
+    import('./lobby.js')
+   }
+  }catch(error){
+   console.error(error)
+   cover.hidden=true
+   const retry=document.createElement('button')
+   retry.className='pill'
+   retry.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100'
+   retry.textContent='현장을 열지 못했어. 다시 시도'
+   retry.onclick=()=>location.reload()
+   document.body.append(retry)
+  }
+ }else{
+  preload('desk.webp','image')
+  import('./lobby.js')
+ }
+}
+</script></body></html>
