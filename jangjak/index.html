@@ -54,7 +54,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 .hot #heat{opacity:1}#glow{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 70%,#ffe79acc,#ffb54a88 60%,#ff8a2a55)}
 .vil{display:block;--s1:#58b9dc;--s2:#ffe3d6;--sun:#fff6c8;--m1:#9cc9d6;--m2:#6fae9c;--m3:#8cc06a;--g1:#a6d06a;--g2:#5c9f56;--pt:#e2cf94;--tr:#2f8a68;--tr2:#1e6458;--cap:#ffc4d3;--rf:#4b4a78}.vil.s1{--s1:#1f8fe0;--s2:#c6f1ff;--sun:#ffe45c;--m1:#7cc0e0;--m2:#3f9f8c;--m3:#4fae58;--g1:#7cc64a;--g2:#2f8a4a;--pt:#f0d58a;--tr:#1f7a55;--tr2:#12544c;--cap:#5fc46a;--rf:#3b4a86}.vil.s2{--s1:#e8694a;--s2:#ffe08a;--sun:#fff2b0;--m1:#e09a80;--m2:#b8604f;--m3:#d9893a;--g1:#eda63c;--g2:#b85a2c;--pt:#ffd98a;--tr:#c9472b;--tr2:#8a2a34;--cap:#ffb52e;--rf:#5a2f55}.vil.s3{--s1:#252a7a;--s2:#f39ab0;--sun:#fff4e0;--m1:#6f74c0;--m2:#4a56a4;--m3:#a9bdf0;--g1:#eef4ff;--g2:#a3b6ea;--pt:#c3d0f5;--tr:#2b4a86;--tr2:#1c2c62;--cap:#fff;--rf:#3a2f6a}
 .land{border-radius:18px;background:var(--ink);color:#fff}.land .vil{width:100%;height:auto;aspect-ratio:600/320;border-radius:18px 18px 0 0}.land p{display:flex;justify-content:space-between;gap:10px;margin:0;padding:10px 14px;font-weight:900;font-size:14px}svg.em{display:block;width:52px;height:52px;overflow:visible}
-.bd{transform-box:fill-box;transform-origin:50% 100%}.fk{animation:bob 1.1s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
+.bd{transform-box:fill-box;transform-origin:50% 100%}.r .pay{font-size:13px;margin-top:4px}.fk{animation:bob 1.1s ease-in-out infinite}@media(prefers-reduced-motion:no-preference){.sawb{animation:sawb 3s linear infinite;transform-box:fill-box;transform-origin:center}}@keyframes sawb{to{transform:rotate(360deg)}}@keyframes bob{50%{transform:translateY(-3px)}}
 /* HUD */
 .hud{position:absolute;pointer-events:none;color:#fff}
 #top{left:0;right:0;top:0;padding:16px max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:1fr auto;gap:14px 16px;align-items:center}
@@ -144,6 +144,8 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 .card header{background:var(--red);color:#fff;padding:20px 18px 18px}.card h2{font:34px/1.1 var(--f);margin:0}.card header p{margin:6px 0 0;font-weight:700}
 .card section{padding:16px 18px 18px;display:grid;gap:12px}
 .card dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}.card dt{font-size:13px;color:var(--ink2)}.card dd{margin:0;font:22px/1.1 var(--f)}
+.evt{display:flex;justify-content:center;align-items:flex-end;gap:4px;border-radius:16px;padding:12px;background:repeating-conic-gradient(from 0deg at 50% 60%,#ffcf1f 0 15deg,#ffe27a 15deg 30deg)}.evt img{width:31%;max-width:110px}.evt svg{width:190px;height:150px}.evx{margin:0;font:900 20px/1.2 var(--g)}.evx b{font:400 34px/1 'Bagel Fat One',var(--g);color:var(--red);margin-left:6px}
+.soon{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;align-items:center;background:#f1ecf7;border-radius:14px;padding:10px;text-align:left}.soon.now{background:#ffe680;box-shadow:inset 0 0 0 2px #e0a91c}.soon .evt{padding:5px;border-radius:10px;height:56px;gap:0;align-items:center;overflow:hidden}.soon .evt img{width:auto;height:44px;max-width:none;margin:0 -7px}.soon .evt svg{width:60px;height:46px}.soon p{margin:0;font-size:14px;line-height:1.35;word-break:keep-all}.soon b{display:block;font-weight:900;font-size:16px}
 .news{list-style:none;margin:0;padding:0;display:grid;gap:14px;text-align:left}.news li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:14px;align-items:center}.news li>*:first-child{width:50px;height:50px;object-fit:contain}.news li>span:last-child{font-size:14px;line-height:1.4;color:var(--ink2);word-break:keep-all}.news b{display:block;font:900 17px/1.25 var(--g);color:var(--ink);margin-bottom:2px}.fl3{display:grid;place-items:center}
 .note{background:#fff3c4;border-radius:12px;padding:11px;font-size:14px;margin:0}.note b{font-weight:900}
 .go{height:58px;border-radius:16px;background:var(--yel);box-shadow:inset 0 -6px 0 var(--yel2);font:22px/1 var(--f);padding:0 26px 5px;width:100%;color:var(--ink)}.go:active{box-shadow:none;transform:translateY(4px)}
@@ -215,10 +217,11 @@ textarea{display:block;width:100%;height:84px;font-size:16px;border:2px solid #c
 let EN=false;
 const _=(k,e)=>EN?e:k;
 const bi=o=>{for(const x of Object.values(o))for(const k of['n','d','say','tip'])if(Array.isArray(x[k])){const v=x[k];Object.defineProperty(x,k,{get:()=>v[EN?1:0]})}return o};
-const KEY='jangjak1',MAXC=50,YEAR=90;
+const KEY='jangjak1',YEAR=90;
 const TIERS=[
  {n:['녹슨 도끼','Rusty Axe'],p:1,c:'#b98a63',d:'#7d5a40'},{n:['강철 도끼','Steel Axe'],p:3,c:'#e9f3fb',d:'#8fa6b8'},{n:['불도끼','Fire Axe'],p:8,c:'#ff8a2a',d:'#c93c12'},
- {n:['얼음 도끼','Ice Axe'],p:22,c:'#6fe6ff',d:'#1f8fc4'},{n:['번개 도끼','Thunder Axe'],p:60,c:'#ffe45c',d:'#7a4cff'}];
+ {n:['얼음 도끼','Ice Axe'],p:22,c:'#6fe6ff',d:'#1f8fc4'},{n:['번개 도끼','Thunder Axe'],p:60,c:'#ffe45c',d:'#7a4cff'},
+ {n:['용의 도끼','Dragon Axe'],p:170,c:'#ffcf1f',d:'#b3122a'},{n:['은하 도끼','Galaxy Axe'],p:480,c:'#f4e9ff',d:'#4a22b8'}];
 const CREW=[
  {n:['알바생','Part-Timer'],r:.15,c:300,say:['시급만큼 팹니다','Chops minimum wage\'s worth']},{n:['베테랑 나무꾼','Old Pro'],r:.7,c:4000,say:['경력 30년','30 years of this']},{n:['유압 장작기','Log Splitter'],r:3,c:52000,say:['쿵, 하면 두 쪽','One thunk, two halves']},
  {n:['벌목 로봇','Saw Bot'],r:13,c:700000,say:['쉬는 법을 모름','Was never taught to rest']},{n:['궤도 레이저','Orbital Laser'],r:60,c:9500000,say:['우주에서 패기','Chopping, from space']}];
@@ -268,7 +271,7 @@ const RULE=[{n:['평범한 해','Ordinary Year'],d:['특별한 일 없이 춥기
  {n:['황금의 해','Golden Year'],d:['황금나무가 세 배 자주 나옵니다','Golden Trees show up three times as often']},{n:['바람 부는 해','Windy Year'],d:['장작이 흔들리지만 손으로 팬 값이 1.5배','Logs sway, but hand-chopped wood pays 1.5×']}];
 const PERK=[
  {n:['손맛','Good Hands'],d:['한 번에 패는 장작 +40%','Logs per chop +40%'],max:25,c:3},{n:['장사 수완','Haggling'],d:['모든 장작값 +25%','All wood prices +25%'],max:25,c:3},{n:['품앗이','Teamwork'],d:['직원 속도 +30%','Crew speed +30%'],max:25,c:3},
- {n:['굳은살','Calluses'],d:['실수해도 콤보 15% 유지','Keep 15% of your combo after a slip'],max:6,c:5},{n:['달군 쇠','Hot Iron'],d:['불붙은 시간 +1초','Burning time +1s'],max:10,c:4},{n:['종잣돈','Seed Money'],d:['겨울 시작 자금 +2,000원','Start each winter with +₩2,000'],max:15,c:2},{n:['밤샘 작업','Night Shift'],d:['자리 비운 동안 인정 시간 +2시간','Away earnings cover +2 more hours'],max:9,c:3}];
+ {n:['굳은살','Calluses'],d:['실수해도 콤보 15% 유지','Keep 15% of your combo after a slip'],max:6,c:5},{n:['달군 쇠','Hot Iron'],d:['불붙은 시간 +1초','Burning time +1s'],max:10,c:4},{n:['종잣돈','Seed Money'],d:['겨울 시작 자금이 늘어요. 겨울이 깊을수록 커져요','More cash at the start of each winter, growing every winter'],max:15,c:2},{n:['밤샘 작업','Night Shift'],d:['자리 비운 동안 인정 시간 +2시간','Away earnings cover +2 more hours'],max:9,c:3}];
 const GOALS=[
  {k:'logs',n:['평생 팬 장작','Logs chopped, all time'],v:[5e3,5e4,5e5,5e6,5e7]},{k:'perfect',n:['완벽하게 가르기','Perfect splits'],v:[30,300,2000,10000]},{k:'best',n:['최고 콤보','Best combo'],v:[15,40,80,150]},
  {k:'fever',n:['도끼에 불붙이기','Set the axe on fire'],v:[3,30,150,600]},{k:'gold',n:['황금나무 가르기','Split Golden Trees'],v:[1,20,100]},{k:'order',n:['주문 해내기','Finish orders'],v:[3,30,150]},{k:'winter',n:['겨울 나기','Survive winters'],v:[1,3,7,15]}];
@@ -311,29 +314,45 @@ const staffMul=()=>allMul()*(1+.08*S.town[1])*(1+(has1('snack')?Math.min(1.5,Mat
 const heatMul=j=>(j===0&&has1('match')?3:1)*(fam(1)>1?1.5:1),orderMul=()=>has1('loyal')?2:1;
 const HAUL=7,haulMul=()=>fam(2)>2?1+HAUL/15:1; /* 자리를 비운 동안은 황금나무 대신 같은 양을 고르게 준다 */
 /* 보답만큼 겨울도 길어진다. 첫 겨울은 짧게 */
-const GM=w=>w===1?1.4:2;
-/* ---------- 마을 투자: 돈으로 짓고, 겨울이 바뀌어도 남는다. c 첫 값(맛보기). 2단계는 12배, 3단계는 400배로 벽이 서고 그 뒤로는 한 단계마다 15배, e 한 단계의 효과 ---------- */
+/* ---------- 톱니 모양 곡선 ----------
+   세 겨울이 한 묶음. 두 번은 점점 빡빡해지고, 다음 묶음 첫 겨울에 큰 사건으로 확 강해진 뒤 더 높은 벽으로 간다.
+   GOAL은 겨울마다 채울 장작. 자동 플레이 중간값이 6, 9, 13 | 8, 14, 22 | 13, 24, 38 | 22, 40, 60 | 30, 50, 75분이 되게 맞춘 값이고, 그 뒤로는 세 겨울마다 GROW배 */
+const GOAL=[60000, 1300000, 8200000, 16000000, 85000000, 220000000, 600000000, 2100000000, 5400000000, 12000000000, 32000000000, 75000000000, 120000000000, 280000000000, 550000000000],GROW=4.5;
+const goalFor=w=>w<=GOAL.length?GOAL[w-1]:goalFor(w-3)*GROW;
+const baseGoal=w=>50000*Math.round(Math.pow(3.6,w-1)*10)/10,GM=w=>goalFor(w)/baseGoal(w);
+const EVENT=[
+ {w:4,k:'crew',n:['직원 승급','Crew Promotion'],d:['직원이 모두 왕관을 쓰고 3배로 일해요. 한 종류에 75명까지 둘 수 있어요','Every worker gets a crown and works 3× as fast. Up to 75 of each']},
+ {w:7,k:'axe',n:['전설의 도끼','Legendary Axes'],d:['번개 도끼 다음으로 용의 도끼와 은하 도끼가 열려요. 기세를 받아 손도 직원도 3배','Dragon and Galaxy Axes open up after the Thunder Axe. Hands and crew both 3×']},
+ {w:10,k:'mill',n:['마을 제재소','Village Sawmill'],d:['마을에 큰 제재소가 들어서요. 손도 직원도 모두 3배','A great sawmill opens. Hands and crew both 3×']},
+ {w:13,k:'mill',n:['제재소 증설','Sawmill Expansion'],d:['제재소가 더 커졌어요. 손도 직원도 다시 3배','The sawmill grows. Hands and crew both 3× again']}];
+const eventAt=w=>w<4||w%3!==1?null:EVENT[Math.min(3,(w-4)/3)],nextEvent=w=>{let k=1;while(!eventAt(w+k))k++;return[eventAt(w+k),k]};
+const mills=()=>Math.max(0,Math.floor((S.winter-7)/3)),powers=()=>Math.max(0,Math.floor((S.winter-1)/3)),crewUp=()=>Math.pow(3,powers()),handUp=()=>Math.pow(3,Math.max(0,powers()-1)); /* 사건마다 3배. 첫 사건(승급)은 직원만 */
+const maxc=()=>S.winter>=4?75:50,AXTOP=()=>S.winter>=7?69:49;
+/* ---------- 마을 투자: 돈으로 짓고, 겨울이 바뀌어도 남는다. c 첫 값(맛보기). 2단계는 12배, 3단계는 400배로 벽이 서고 6단계까지 15배씩, 그 뒤로는 6배씩.
+   모자라면 나눠 낸다: 낸 돈(S.paid)은 겨울이 바뀌어도 남는다, e 한 단계의 효과 ---------- */
 const TOWN=[
  {n:['대장간','Smithy'],c:3e5,e:.04,d:['도끼값 -{}%','Axe costs -{}%']},{n:['국밥집','Soup House'],c:4e5,e:.08,d:['직원 속도 +{}%','Crew speed +{}%']},
  {n:['장터','Market'],c:3e5,e:.15,d:['주문값 +{}%','Order pay +{}%']},{n:['창고','Woodshed'],c:5e5,e:.05,d:['장작값 +{}%','Wood prices +{}%']},
  {n:['묘목장','Nursery'],c:6e5,e:.1,d:['황금, 희귀 나무 +{}%','Golden and rare trees +{}%']},{n:['서낭당','Village Shrine'],c:8e5,e:.08,d:['금, 무지개 보답 +{}%','Gold and Prism gifts +{}%'],say:['3단계마다 다시 뽑기 +1','+1 reroll every 3 levels']}];
-const TMAX=10,townCost=i=>{const l=S.town[i],v=TOWN[i].c*(l<2?[1,12][l]:400*Math.pow(15,l-2)),p=Math.pow(10,Math.max(4,Math.floor(Math.log10(v))-2));return Math.round(v/p)*p},townSum=()=>S.town.reduce((a,b)=>a+b,0),townEff=(i,l)=>Math.round(TOWN[i].e*l*100);
+const TMAX=10,townCost=i=>{const l=S.town[i],v=TOWN[i].c*(l<2?[1,12][l]:400*Math.pow(15,Math.min(l,5)-2)*Math.pow(6,Math.max(0,l-5))),p=Math.pow(10,Math.max(4,Math.floor(Math.log10(v))-2));return Math.round(v/p)*p},townLeft=i=>Math.max(0,townCost(i)-S.paid[i]),townGive=i=>S.money>=townLeft(i)?townLeft(i):Math.floor(S.money*(S.end?1:.5)),townSum=()=>S.town.reduce((a,b)=>a+b,0),townEff=(i,l)=>Math.round(TOWN[i].e*l*100);
 const rolls=()=>1+Math.floor(S.town[5]/3);
 const SEED=w=>Math.round(4000000*Math.pow(3.6,w-2)/1000)*1000; /* 보답 대신 들고 가는 돈 */
+const seedPay=(w,l=S.perk[5])=>Math.round(SEED(w)*.05*l); /* 종잣돈: 한 단계마다 그 5% */
 const run0=()=>({aug:[],pick:0,cand:null,rr:1,keep:null,deal:0,pf:0,gm:1,money:0,done:0,axeLv:0,crew:[0,0,0,0,0],time:0,perfect:0,best:0,swipes:0,house:0,end:false});
-const fresh=()=>({v:2,...run0(),gm:GM(1),town:[0,0,0,0,0,0],xp:0,winter:1,embers:0,perk:PERK.map(()=>0),dex:{},met:{},look:{},name:'',face:'pine',life:{logs:0,perfect:0,best:0,fever:0,gold:0,order:0,winter:0},claim:{},daily:null,stamps:0,last:0,dry:0,dry2:0,auto:true,mute:false,rec:[]});
+const fresh=()=>({v:2,...run0(),gm:GM(1),town:[0,0,0,0,0,0],paid:[0,0,0,0,0,0],xp:0,winter:1,embers:0,perk:PERK.map(()=>0),dex:{},met:{},look:{},name:'',face:'pine',life:{logs:0,perfect:0,best:0,fever:0,gold:0,order:0,winter:0},claim:{},daily:null,stamps:0,last:0,dry:0,dry2:0,auto:true,mute:false,rec:[]});
 function migrate(o){
  if(!o||typeof o!=='object')return fresh();
  const s=Object.assign(fresh(),o);
  if(o.v!==2){s.v=2;s.axeLv=(o.axe||0)*10;s.winter=(o.reb||0)+1;s.embers=(o.reb||0)*12;s.life={...fresh().life,logs:o.done||0,perfect:o.perfect||0,best:o.best||0,winter:o.reb||0};delete s.axe;delete s.reb}
  if(!Array.isArray(o.aug)){s.aug=[];s.gm=s.done>0?1:GM(s.winter);s.pick=s.end?0:Math.min(4,s.house)} /* 보답이 생기기 전 기록: 이미 켠 집만큼 고를 수 있다 */
  s.aug=s.aug.filter(k=>AUG[k]);s.town=TOWN.map((_,i)=>Math.max(0,Math.min(TMAX,Math.floor(Array.isArray(s.town)&&+s.town[i]||0))));if(!(s.pick>0))s.pick=0;
+ s.paid=TOWN.map((_,i)=>Math.max(0,Array.isArray(s.paid)&&+s.paid[i]||0));
  if(!o.look)for(const k in s.dex)s.look[k]=1;
  if(typeof s.name!=='string')s.name='';if(!WOOD[s.face])s.face='pine';
  return s;
 }
 let S=fresh();
-const goal=()=>50000*Math.round(Math.pow(3.6,S.winter-1)*10)/10*S.gm;
+const goal=()=>Math.round(baseGoal(S.winter)*S.gm);
 const rule=()=>(S.winter-1)%5;
 const level=()=>1+Math.floor(Math.sqrt(S.xp/40));
 const DEXR=[1,3,8,20,50],DEXU=[1,2,4,8,15],steps=k=>WOOD[k].ult?DEXU:WOOD[k].odd?DEXR:DEX;
@@ -341,13 +360,13 @@ const dexLv=k=>steps(k).filter(v=>(S.dex[k]||0)>=v).length;
 const dexAll=()=>Object.keys(WOOD).reduce((a,k)=>a+dexLv(k),0);
 const seasonI=()=>{const q=Math.floor(S.time/YEAR);return rule()===2?(q%2?3:[0,1,2][(q>>1)%3]):q%4};
 const price=()=>10*SEASON[seasonI()].m*(1+.25*S.perk[1])*(1+.04*dexAll())*(has1('whale')?.7:1)*allMul()*(1+.05*S.town[3])*(fam(4)>2?1+.08*S.deal:1);
-const tier=()=>Math.min(4,Math.floor(S.axeLv/10));
-const axePow=(l=S.axeLv)=>{const t=Math.min(4,Math.floor(l/10));return TIERS[t].p*(1+.16*(l-t*10))*(1+.4*S.perk[0])};
+const tier=()=>Math.min(6,Math.floor(S.axeLv/10));
+const axePow=(l=S.axeLv)=>{const t=Math.min(6,Math.floor(l/10));return handUp()*TIERS[t].p*(1+.16*(l-t*10))*(1+.4*S.perk[0])};
 /* 겨울이 지날수록 쇠값도 오른다. 새 도끼로 넘어갈 때는 6배 */
 const axeCost=()=>Math.floor(100*Math.pow(1.3,S.winter-1)*Math.pow(1.42,S.axeLv)*(S.axeLv%10===9?6:1)*(1-.04*S.town[0]));
 const HEAT=[5,2,0,-15],burnT=()=>6+S.perk[4]+(has1('long')?4:0);
-const mile=n=>n>=50?8:n>=25?4:n>=10?2:1;
-const crewRate=i=>CREW[i].r*S.crew[i]*mile(S.crew[i])*(1+.3*S.perk[2])*staffMul();
+const mile=n=>n>=75?16:n>=50?8:n>=25?4:n>=10?2:1;
+const crewRate=i=>CREW[i].r*S.crew[i]*mile(S.crew[i])*(1+.3*S.perk[2])*crewUp()*staffMul();
 const rate=()=>CREW.reduce((a,c,i)=>a+crewRate(i),0);
 const crewCost=(i,n=1)=>{let t=0;for(let k=0;k<n;k++)t+=Math.floor(CREW[i].c*Math.pow(1.2,S.crew[i]+k));return t};
 const perkCost=i=>Math.ceil(PERK[i].c*Math.pow(1.45,S.perk[i]));
@@ -357,7 +376,7 @@ function add(n,mult){n=Math.min(n,goal()-S.done);const m=n*price()*mult;S.done+=
 /* 판정 → 보상. 콤보가 수익과 수량을 함께 키운다 */
 function judge(acc,hot){return hot||acc>=(fam(0)>1?.9:.93)?0:acc>=.83?1:acc>=.62?2:3}
 const JUDGE=[{n:['완벽!','Perfect!'],m:3,c:'#ffd21f'},{n:['훌륭해','Great'],m:2,c:'#5ff0a0'},{n:['그럭저럭','Okay'],m:.7,c:'#8fd6ff'},{n:['삐끗','Oops'],m:.15,c:'#ff6a5c'}];
-[TIERS,CREW,SEASON,HOUSE,WOOD,RULE,PERK,GOALS,JUDGE,FAM,AUG,TOWN].forEach(bi);
+[TIERS,CREW,SEASON,HOUSE,WOOD,RULE,PERK,GOALS,JUDGE,FAM,AUG,TOWN,EVENT].forEach(bi);
 function reward(j,combo,wood,hot,big){
  const m=JUDGE[j].m,cm=comboMul(combo),w=WOOD[wood].m*(wood==='knot'&&rule()===1?2:1)*(rule()===4?1.5:1);
  const logs=(j===3?1:axePow()*Math.sqrt(cm)*(hot?burnMul():1)*handMul())*(j===0&&has1('purist')?5:1)
@@ -383,14 +402,14 @@ const logArt=(a,b,d,face,ring,marks='',cap='')=>svg(160,220,`<defs><linearGradie
 <path d="M6 34V190Q80 230 154 190V34Z" fill="url(#g)"/><g clip-path="url(#c)">${marks}<path d="M112 30h50v190h-50q14-90 0-190Z" fill="#160a24" opacity=".22"/><path d="M6 40Q80 78 154 40V56Q80 92 6 54Z" fill="#160a24" opacity=".25"/></g>
 <ellipse cx="80" cy="34" rx="76" ry="28" fill="${d}"/><ellipse cx="80" cy="32" rx="70" ry="24" fill="${face}"/>${cap||`<g fill="none" stroke="${ring}" stroke-width="2.6"><ellipse cx="80" cy="32" rx="54" ry="18"/><ellipse cx="80" cy="32" rx="37" ry="12"/><ellipse cx="80" cy="32" rx="20" ry="6.5"/></g><ellipse cx="80" cy="32" rx="7" ry="3" fill="${ring}"/><path d="M80 32L77 54M80 32l24-14" stroke="${ring}" stroke-width="3" stroke-linecap="round"/>`}<path d="M14 26Q30 10 74 9" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>`,3);
 const bark=(c,o=1)=>`<g fill="none" stroke="${c}" stroke-opacity="${o}" stroke-width="6" stroke-linecap="round"><path d="M22 74q8 30-2 62M40 100q-6 40 4 96M60 82q8 34 0 60M66 168q-4 20 2 40M88 96q-8 40 2 84M108 84q8 26 0 50M112 160q-4 20 0 44M132 90q-8 50 2 100M24 164q6 16 0 34"/></g>`;
-const axeBody=t=>{const T=TIERS[t],two=t===4;
+const axeBody=t=>{const T=TIERS[t],two=t===4||t===6;
  const blade='M50 12C64 12 74 7 83-1C94 14 94 38 82 56C76 45 66 38 50 37Z',edge='M83-1C94 14 94 38 82 56C79 50 76 47 72 44C80 32 80 16 73 6Z';
- return `${t===2?'<path d="M70 6Q78-16 92-14Q88-4 98 0Q108 12 100 22Q112 34 98 44Q100 56 82 64Z" fill="#ffcf1f"/><path d="M74 6Q82-6 90-6Q90 4 97 10Q102 20 96 26Q102 38 92 44Q92 52 82 58Z" fill="#ff5a1f"/>':''}${t===3?'<path d="M80 0L96-10L93 8L108 14L95 24L106 40L91 40L90 58L80 50Z" fill="#c8f6ff"/>':''}
-<path d="M41 4H53C54 34 52 58 56 82Q59 97 50 101Q40 101 40 90C44 62 41 34 41 4Z" fill="#d08a4c"/><path d="M48 4H53C54 34 52 58 56 82Q59 97 50 101Q53 84 49 60Z" fill="#8f4f2c"/><path d="M42 72l12-2M42.500 79l12.500-2M42 86l14-2" stroke="${two?'#7a4cff':'#e8371f'}" stroke-width="4.500"/>
+ return `${t===2?'<path d="M70 6Q78-16 92-14Q88-4 98 0Q108 12 100 22Q112 34 98 44Q100 56 82 64Z" fill="#ffcf1f"/><path d="M74 6Q82-6 90-6Q90 4 97 10Q102 20 96 26Q102 38 92 44Q92 52 82 58Z" fill="#ff5a1f"/>':''}${t===5?'<path d="M58 10Q66-18 92-22Q84-10 90-4Q104-10 114-2Q102 2 104 12Q116 14 120 26Q106 24 102 32Q108 42 104 54Q94 46 84 54Z" fill="#ff6a1f"/><path d="M62 10Q70-10 86-14Q82-2 90 4Q100 0 106 2Q96 8 98 18Q106 20 110 24Q98 24 95 34Q98 42 97 46Q90 42 82 48Z" fill="#7d0f24"/><path d="M36 10Q24 4 20-10Q34-6 42 4Z" fill="#ffe9b8"/>':''}${t===6?'<circle cx="47" cy="24" r="47" fill="#b58cff" opacity=".28"/><circle cx="47" cy="24" r="36" fill="#ff9ad8" opacity=".22"/>':''}${t===3?'<path d="M80 0L96-10L93 8L108 14L95 24L106 40L91 40L90 58L80 50Z" fill="#c8f6ff"/>':''}
+<path d="M41 4H53C54 34 52 58 56 82Q59 97 50 101Q40 101 40 90C44 62 41 34 41 4Z" fill="#d08a4c"/><path d="M48 4H53C54 34 52 58 56 82Q59 97 50 101Q53 84 49 60Z" fill="#8f4f2c"/><path d="M42 72l12-2M42.500 79l12.500-2M42 86l14-2" stroke="${t===5?'#ffcf1f':two?'#7a4cff':'#e8371f'}" stroke-width="4.500"/>
 ${two?`<g transform="translate(94 0) scale(-1 1)"><path d="${blade}" fill="${T.d}"/><path d="${edge}" fill="${T.c}"/></g>`:`<path d="M30 11Q28 24 30 38L45 37V12Z" fill="${T.d}"/><path d="M30 11L45 12V19L29.500 18Z" fill="#fff" opacity=".35"/>`}
 <path d="${blade}" fill="${T.d}"/><path d="M50 12C64 12 74 7 83-1L79 9Q66 18 50 19Z" fill="#fff" opacity=".3"/><path d="${edge}" fill="${T.c}"/><path d="M42 10h12v29H42Z" fill="${T.d}"/><path d="M42 10h12v5H42ZM42 34h12v5H42Z" fill="#23143a" opacity=".35"/>
-${t===0?'<g fill="#5e3a2a"><circle cx="62" cy="22" r="3.500"/><circle cx="68" cy="33" r="2.500"/><circle cx="35" cy="28" r="2.500"/></g><path d="M91 14l-7 4 8 3ZM90 36l-7-1 5 6Z" fill="#23143a" opacity=".55"/>':''}${two?'<path d="M52-10L38 24h9l-7 26 20-34H50Z" fill="#fff" stroke="#7a4cff" stroke-width="2.500" stroke-linejoin="round"/>':''}`};
-const axeArt=t=>svg(120,120,`<g transform="translate(60 60) scale(${t===4?1.06:1.14}) rotate(${t===4?18:26}) translate(${t===4?-47:t===2||t===3?-66:-60} -48)">${axeBody(t)}</g>`);
+${t===0?'<g fill="#5e3a2a"><circle cx="62" cy="22" r="3.500"/><circle cx="68" cy="33" r="2.500"/><circle cx="35" cy="28" r="2.500"/></g><path d="M91 14l-7 4 8 3ZM90 36l-7-1 5 6Z" fill="#23143a" opacity=".55"/>':''}${t===5?'<path d="M58 20Q66 16 74 20Q70 30 60 29Z" fill="#ffe45c"/><path d="M67 18v10" stroke="#23143a" stroke-width="3" stroke-linecap="round"/>':''}${t===6?'<g fill="#fff"><path d="M47 4l5 14 14 5-14 5-5 14-5-14-14-5 14-5Z"/><circle cx="70" cy="14" r="2.500"/><circle cx="66" cy="34" r="2"/><circle cx="24" cy="14" r="2.500"/><circle cx="28" cy="34" r="2"/></g><path d="M10 40Q40 58 84 8" stroke="#6fe6ff" stroke-width="3" fill="none" stroke-linecap="round"/>':''}${t===4?'<path d="M52-10L38 24h9l-7 26 20-34H50Z" fill="#fff" stroke="#7a4cff" stroke-width="2.500" stroke-linejoin="round"/>':''}`};
+const axeArt=t=>svg(120,120,`<g transform="translate(60 60) scale(${t===4||t===6?1.06:t===5?1.04:1.14}) rotate(${t===4||t===6?18:26}) translate(${t===4||t===6?-47:t===5?-70:t===2||t===3?-66:-60} -48)">${axeBody(t)}</g>`);
 const ART={
 pine:logArt('#c0703c','#96502b','#5e2d1f','#ffdca0','#d99a55',bark('#5e2d1f',.7)),
 oak:logArt('#a58560','#7d6045','#4b3530','#f3c88c','#b98350',bark('#4b3530',.8)+'<path d="M0 150q20-14 42 2t34 0v70H0Z" fill="#6f9a4a" opacity=".75"/>'),
@@ -465,12 +484,16 @@ c4:{sky:1,
  b:`<g transform="rotate(-24 75 56)"><path d="M4 38H52V74H4ZM98 38H146V74H98Z" fill="#23337f"/><path d="M4 38H52L40 74H4ZM98 38H146L134 74H98Z" fill="#3a62d8"/><path d="M20 38V74M36 38V74M4 56H52M114 38V74M130 38V74M98 56H146" stroke="#a9ccff" stroke-width="2.500"/><path d="M52 52h8v8h-8ZM90 52h8v8h-8Z" fill="#c9d4ea"/>
 <path d="M59 26H91V80H59Z" fill="#ffc21f"/><path d="M79 26H91V80H79Z" fill="#c9780f"/><path d="M59 38l14 6 18-7M59 62l12-5 20 7" stroke="#fff0a0" stroke-width="2" fill="none"/><path d="M75 26V12" stroke="#c9d4ea" stroke-width="4"/><path d="M60 14Q75-6 90 14Q75 20 60 14Z" fill="#fff"/><path d="M78 3Q86 6 90 14Q83 17 75 17Q84 10 78 3Z" fill="#aebcd8"/>
 <path d="M63 80H87L83 96H67Z" fill="#53618f"/><path d="M66 96H84V106H66Z" fill="${K0}"/><ellipse cx="75" cy="106" rx="9" ry="3.500" fill="#ff4fa0"/></g>`}};
+/* 승급하면 왕관을 쓴다. 자리는 몸 그림의 머리 위 */
+const CROWN=[[56,9,-6],[56,10,4],[37,29,0],[40,9,0],[58,20,-24]];
+const crown=i=>{const[x,y,a]=CROWN[i];return`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-17 0L-21-19-10-10 0-24 10-10 21-19 17 0Z" fill="#ffcf1f"/><path d="M0-24L10-10 21-19 17 0H4Z" fill="#e59a10"/><path d="M-17-1H17V5H-17Z" fill="#fff0a0"/><circle cx="0" cy="-7" r="3.500" fill="#e8371f"/><g fill="#fff"><circle cx="-21" cy="-19" r="2.500"/><circle cx="0" cy="-24" r="2.500"/><circle cx="21" cy="-19" r="2.500"/></g></g>`};
 const pivot=(c,a)=>c.slide!==undefined?`translate(${a*c.slide*.4} 0)`:`rotate(${a} ${c.at?.[0]} ${c.at?.[1]})`;
 /* 도끼를 치켜들 자리로 위쪽 30을 더 둔다 */
 const cel=(b,k)=>svg(150,150,`<g transform="translate(0 30)">${b}</g>`,k);
 Object.entries(CUT).forEach(([n,c])=>{
  for(const p of'bmks')if(c[p])ART[n+p]=cel((p==='b'?c.g||'':'')+c[p],3);
- ART[n]=c.sky?cel(`<g transform="translate(0 -14)">${c.b}</g>`,2):cel((c.g||'')+c.b+(c.k||'')+`<g transform="${pivot(c,c.pose)}">${c.m}${c.s||''}</g>`,2);
+ const full=(h,z)=>c.sky?cel(`<g transform="translate(0 -14)">${c.b}</g>${h}`,z):cel((c.g||'')+c.b+h+(c.k||'')+`<g transform="${pivot(c,c.pose)}">${c.m}${c.s||''}</g>`,z),top=crown(+n[1]);
+ ART[n]=full('',2);ART[n+'r']=full(top,2);ART[n+'B']=cel((c.g||'')+c.b+(c.sky?`<g transform="translate(0 14)">${top}</g>`:top),3);
 });
 ART.bit=svg(44,24,'<path d="M4 14L10 5H38L41 12L36 20H8Z" fill="#8f5230"/><path d="M4 14L10 5H38L34 13Z" fill="#ffe0a6"/><path d="M34 13L38 5L41 12L36 20Z" fill="#e0a765"/><path d="M14 9H32" stroke="#d99a55" stroke-width="1.500"/>',2);
 /* 마을 풍경. 색은 계절별 CSS 변수, 집은 하나씩 불이 켜진다 */
@@ -510,13 +533,14 @@ const BUILD=[
  /* 묘목장 */ t=>{const p=(x,k,c)=>`<g transform="translate(${x} 0) scale(${k})"><path d="M-3 0V-22H3V0Z" fill="#7d4128"/><circle cx="0" cy="-30" r="15" fill="${c}"/><circle cx="-4" cy="-34" r="6" fill="#fff" opacity=".35"/></g>`;return`${t>1?`<path d="M-44 0V-34Q-44-66 0-66T44-34V0Z" fill="#bfeaf0" opacity=".9"/><path d="M20-61Q44-54 44-34V0H20Z" fill="#7fc4d6" opacity=".7"/>${p(-22,.8,'#4fae58')}${p(4,.95,'#ffc21f')}${p(28,.75,'#4fae58')}<path d="M-44 0V-34Q-44-66 0-66T44-34V0ZM-15 0V-63M15 0V-63M-44-32H44" fill="none" stroke="#fff" stroke-width="4"/>`:p(-26,.8,'#4fae58')+p(0,1,'#5fc46a')+p(26,.75,'#4fae58')}${t>2?p(-64,1,'#ff9ab0')+p(64,1.1,'#ffc21f'):''}<path d="M-${t>2?78:52}-4H${t>2?78:52}" stroke="#8f4f2c" stroke-width="7"/>${t>3?p(-84,1.5,'#ffcf1f')+p(86,1.4,'#8a63d2'):''}`},
  /* 서낭당 */ t=>{const k=[0,.72,.88,1,1.14][t];return`${t>3?'<circle cx="0" cy="-74" r="74" fill="#ffe45c" opacity=".3"/><circle cx="0" cy="-74" r="56" fill="#fff3a0" opacity=".4"/>':''}<g transform="scale(${k})"><path d="M-9 0Q-4-30-12-56H12Q5-30 11 0Z" fill="#7d4128"/><path d="M3 0Q0-30 4-56H12Q5-30 11 0Z" fill="#4e2422"/><circle cx="-26" cy="-66" r="24" fill="var(--tr)"/><circle cx="26" cy="-64" r="24" fill="var(--tr2)"/><circle cx="0" cy="-86" r="30" fill="var(--tr)"/><path d="M6-115a30 30 0 0 1 8 56Q30-90 6-115Z" fill="var(--tr2)"/><path d="M-26-96Q0-122 26-98Q12-102 0-98T-26-96Z" fill="var(--cap)"/><path d="M-40-46Q0-30 42-46" stroke="#fff3c4" stroke-width="4" fill="none"/><path d="M-30-42l-2 22 6-2ZM30-42l3 22-7-2Z" fill="#d92c1c"/><path d="M-16-38l-2 20 6-2ZM16-38l3 20-7-2Z" fill="#1d6fb8"/><path d="M-2-36l-1 20 6-1Z" fill="#ffcf1f"/></g><g fill="#a39bb5"><ellipse cx="46" cy="-4" rx="18" ry="7"/><ellipse cx="46" cy="-14" rx="13" ry="6" fill="#c3bcd2"/>${t>1?'<ellipse cx="46" cy="-23" rx="9" ry="5"/>':''}${t>2?'<ellipse cx="46" cy="-31" rx="6" ry="4" fill="#c3bcd2"/>':''}</g>`}];
 const plot='<ellipse cx="0" cy="-2" rx="46" ry="10" fill="#8f5630" opacity=".45"/><path d="M-4 0V-26H4V0Z" fill="#8f4f2c"/><path d="M-24-44H24V-22H-24Z" fill="#e0a25c"/><path d="M-15-36H15M-15-30H7" stroke="#8f4f2c" stroke-width="3" stroke-linecap="round"/>';
+const MILL=k=>`${[0,1,2].slice(0,Math.min(3,k)).map(i=>`<path d="M${-52+i*24}-${86+i*10}h15v70h-15Z" fill="#c8402c"/><path d="M${-44+i*24}-${86+i*10}h7v70h-7Z" fill="#8f2b34"/><path d="M${-54+i*24}-${90+i*10}h19v8h-19Z" fill="#fff"/>${smoke(-44+i*24,-94-i*10)}`).join('')}<path d="M-70-46L-46-62V-46L-22-62V-46L2-62V-46H70V0H-70Z" fill="#8b7fb0"/><path d="M30-46H70V0H30Z" fill="#5f5488"/>${win(-60,-34,16,14)}${win(-36,-34,16,14)}${win(-12,-34,16,14)}<path d="M14 0V-30H44V0Z" fill="#3a2a56"/><g class="sawb"><circle cx="48" cy="-58" r="26" fill="#e6ecf6"/><path d="${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,p=(r,t)=>(48+Math.cos(t)*r).toFixed(1)+' '+(-58+Math.sin(t)*r).toFixed(1);return`M${p(25,a)}L${p(33,a+.2)} ${p(25,a+.38)}Z`}).join('')}" fill="#e6ecf6"/><circle cx="48" cy="-58" r="17" fill="none" stroke="#a9b6cf" stroke-width="4"/><circle cx="48" cy="-58" r="6" fill="#5f5488"/></g>`;
 const LAND=[[300,186,.86],[104,292,1],[504,294,.96],[278,296,1],[498,186,.86],[104,186,.86]];
 const folk=(x,y,c,h,i)=>`<g class="fk" style="animation-delay:-${i*.37}s"><path d="M${x-7} ${y}V${y-15}Q${x} ${y-22} ${x+7} ${y-15}V${y}Z" fill="${c}"/><circle cx="${x}" cy="${y-24}" r="7" fill="#ffd9b0"/><path d="M${x-7} ${y-24}a7 7 0 0 1 14 0q-7-4-14 0Z" fill="${h}"/></g>`;
 const kitty=(x,y,c)=>`<g class="fk"><path d="M${x-10} ${y}q-2-12 8-12h6q8 2 6 12Z" fill="${c}"/><circle cx="${x+9}" cy="${y-14}" r="6.500" fill="${c}"/><path d="M${x+3} ${y-17}l1-7 5 4ZM${x+15} ${y-17}l0-7-5 4Z" fill="${c}"/><path d="M${x-9} ${y-4}q-10-2-7-12" stroke="${c}" stroke-width="3.500" fill="none" stroke-linecap="round"/></g>`;
 function townPic(){const q=townSum(),L=S.life.logs,n=L<50?0:Math.min(21,Math.floor(Math.log10(L)*3)),P=[];let k=0;for(let r=0;r<6&&k<n;r++)for(let i=0;i<6-r&&k<n;i++,k++)P.push(logEnd(347+i*15+r*7.5,290-r*12,(k*7)%13===4&&k>6?5:(k*5)%4,7.6));
  const F=[[196,246,'#1d6fb8','#23143a'],[236,262,'#d92c1c','#5e2d1f'],[402,238,'#187a4b','#23143a'],[208,302,'#8a63d2','#dcd4ea'],[186,206,'#e59a10','#23143a'],[572,300,'#1f8a6a','#5e2d1f'],[396,208,'#c2410c','#dcd4ea'],[176,300,'#1d6fb8','#8f4f2c']],m=Math.min(8,Math.ceil(q/4));
  return`<svg class="vil s${seasonI()}${q?' on':''}" viewBox="0 0 600 320" role="img" aria-label="${_('내 마을','My village')}"><rect width="600" height="320" style="fill:var(--s1)"/><circle cx="452" cy="52" r="26" fill="var(--sun)"/><path d="M0 130Q70 60 140 92T300 74T460 92T600 70V320H0Z" fill="var(--m1)"/><path d="M0 150Q100 104 210 134T420 124T600 130V320H0Z" fill="var(--m2)"/><path d="M0 172Q150 138 300 156T600 156V320H0Z" fill="var(--g1)"/><path d="M0 240Q160 208 320 226T600 214V320H0Z" fill="var(--g2)" opacity=".55"/><path d="M262 320Q270 262 210 232T188 186h26Q232 208 300 224T348 320Z" fill="var(--pt)" opacity=".7"/>
- ${pine(18,186,.4)}${pine(202,168,.34)}${pine(398,168,.36)}${pine(584,188,.42)}${[5,0,4].map(i=>at(i)).join('')}${F.slice(0,m).filter(f=>f[1]<250).map((f,i)=>folk(...f,i)).join('')}${[1,2].map(i=>at(i)).join('')}${at(3)}${P.join('')}${F.slice(0,m).filter(f=>f[1]>=250).map((f,i)=>folk(...f,i+3)).join('')}${q>2?kitty(246,306,'#f0a04a'):''}${q>14?kitty(560,246,'#4a3a68'):''}</svg>`;
+ ${pine(18,186,.4)}${pine(202,168,.34)}${pine(398,168,.36)}${pine(584,188,.42)}${mills()?`<g transform="translate(402 166) scale(.72)">${MILL(mills())}</g>`:''}${[5,0,4].map(i=>at(i)).join('')}${F.slice(0,m).filter(f=>f[1]<250).map((f,i)=>folk(...f,i)).join('')}${[1,2].map(i=>at(i)).join('')}${at(3)}${P.join('')}${F.slice(0,m).filter(f=>f[1]>=250).map((f,i)=>folk(...f,i+3)).join('')}${q>2?kitty(246,306,'#f0a04a'):''}${q>14?kitty(560,246,'#4a3a68'):''}</svg>`;
  function at(i){const[x,y,k]=LAND[i];return`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="0" rx="58" ry="8" fill="#160a24" opacity=".18"/><g class="bd" id="bd${i}">${S.town[i]?BUILD[i](stage(S.town[i])):plot}</g></g>`}}
 /* ---------- 저장과 도우미 ---------- */
 const NAME=()=>_('장작좀해','Go Chop Wood');
@@ -627,15 +651,19 @@ function finish0(){
  order=null;hot=0;save();hud()}
 function finish1(){
  S.pick=0;S.cand=null;if(!S.keep||AUG[S.keep]&&!has1(S.keep))S.keep='rand';
- const nx=RULE[S.winter%5],bonus=adOn('end')&&S.adEnd!==S.winter?Math.ceil((S.gain||0)/2):0;
- card(_('온 마을이 따뜻해요','The whole village is warm'),nth(S.winter)+_(' 끝',' complete'),`<dl><div><dt>${_('걸린 시간','Time')}</dt><dd>${clock(S.time)}</dd></div><div><dt>${_('최고 콤보','Best combo')}</dt><dd>${S.best}</dd></div><div><dt>${_('완벽하게 가른 장작','Perfect splits')}</dt><dd>${ea(S.perfect)}</dd></div><div><dt>${_('완벽 비율','Perfect rate')}</dt><dd>${Math.round(S.perfect/Math.max(1,S.swipes)*100)}%</dd></div></dl><p class="note"><b>${_(`불씨 ${S.gain||0}개를 얻었어요.`,`You got ${S.gain||0} embers.`)}</b><br>${_('돈과 도끼, 직원은 두고 가지만 불씨로 산 능력, 마을, 도감, 숙련도는 남습니다.','Money, axe and crew stay behind. Ember perks, your village, trees and skill come with you.')}</p><p class="note"><b>${_('다음은','Next:')} ${nx.n}</b><br>${nx.d}</p><div class="keep"><b>${_('다음 겨울에 들고 갈 것','Take one into next winter')}</b><div role="radiogroup">${S.aug.length?`<div>${S.aug.map(k=>`<button role="radio" class="t${AUG[k].t}" data-k="${k}" aria-label="${AUG[k].n}"><img src="${GIFT[k]}" alt=""></button>`).join('')}</div>`:''}<div><button role="radio" class="wide" data-k="rand"><img src="${GIFT.rand}" alt="">${_('무작위 보답','Random gift')}</button><button role="radio" class="wide" data-k="cash"><img src="${GIFT.cash}" alt="">${_('초기 자금','Starting cash')}</button></div></div><p id="kd"></p></div>${bonus?adb(_('광고 보고 불씨 '+bonus+'개 더','Watch ad for +'+bonus+' embers')):''}<button class="go${bonus?' alt':''}" id="next">${_(nth(S.winter+1)+' 시작','Start '+nth(S.winter+1))}</button>${TOWN.some((t,i)=>can('b'+i))?`<button class="btn" id="inv" style="margin:0">${_('남은 돈 '+won(S.money)+'으로 마을 짓기','Spend '+won(S.money)+' on the village')}</button>`:''}`);if($('inv'))$('inv').onclick=()=>{if(adBusy)return;tab='town';shut();draw();$('pane').scrollTop=0};
+ const nx=RULE[S.winter%5],[ev,left]=nextEvent(S.winter),bonus=adOn('end')&&S.adEnd!==S.winter?Math.ceil((S.gain||0)/2):0;
+ card(_('온 마을이 따뜻해요','The whole village is warm'),nth(S.winter)+_(' 끝',' complete'),`<dl><div><dt>${_('걸린 시간','Time')}</dt><dd>${clock(S.time)}</dd></div><div><dt>${_('최고 콤보','Best combo')}</dt><dd>${S.best}</dd></div><div><dt>${_('완벽하게 가른 장작','Perfect splits')}</dt><dd>${ea(S.perfect)}</dd></div><div><dt>${_('완벽 비율','Perfect rate')}</dt><dd>${Math.round(S.perfect/Math.max(1,S.swipes)*100)}%</dd></div></dl><p class="note"><b>${_(`불씨 ${S.gain||0}개를 얻었어요.`,`You got ${S.gain||0} embers.`)}</b><br>${_('돈과 도끼, 직원은 두고 가지만 불씨로 산 능력, 마을, 도감, 숙련도는 남습니다.','Money, axe and crew stay behind. Ember perks, your village, trees and skill come with you.')}</p><p class="note"><b>${_('다음은','Next:')} ${nx.n}</b><br>${nx.d}</p><div class="soon${left===1?' now':''}"><span class="evt">${evArt(ev)}</span><p><b>${left===1?_('다음 겨울: ','Next winter: ')+ev.n:_(ev.n+'까지 겨울 '+left+'번',ev.n+' in '+left+' winters')}</b>${left===1?ev.d:_('마을이 크게 강해져요','The village gets much stronger')}</p></div><div class="keep"><b>${_('다음 겨울에 들고 갈 것','Take one into next winter')}</b><div role="radiogroup">${S.aug.length?`<div>${S.aug.map(k=>`<button role="radio" class="t${AUG[k].t}" data-k="${k}" aria-label="${AUG[k].n}"><img src="${GIFT[k]}" alt=""></button>`).join('')}</div>`:''}<div><button role="radio" class="wide" data-k="rand"><img src="${GIFT.rand}" alt="">${_('무작위 보답','Random gift')}</button><button role="radio" class="wide" data-k="cash"><img src="${GIFT.cash}" alt="">${_('초기 자금','Starting cash')}</button></div></div><p id="kd"></p></div>${bonus?adb(_('광고 보고 불씨 '+bonus+'개 더','Watch ad for +'+bonus+' embers')):''}<button class="go${bonus?' alt':''}" id="next">${_(nth(S.winter+1)+' 시작','Start '+nth(S.winter+1))}</button>${TOWN.some((t,i)=>can('b'+i))?`<button class="btn" id="inv" style="margin:0">${_('남은 돈 '+won(S.money)+'으로 마을 짓기','Spend '+won(S.money)+' on the village')}</button>`:''}`);if($('inv'))$('inv').onclick=()=>{if(adBusy)return;tab='town';shut();draw();$('pane').scrollTop=0};
  adButton('end',()=>{S.embers+=bonus;S.adEnd=S.winter;$('adb').outerHTML=`<p class="cnt">${_('불씨 '+bonus+'개를 더 받았어요','You got '+bonus+' more embers')}</p>`;$('next').classList.remove('alt')});
  const kept=()=>{document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-checked',b.dataset.k===S.keep));$('kd').textContent=S.keep==='rand'?_(Object.keys(AUG).length+'개 중 아무거나. 무지개도 똑같은 확률이에요','Any of the '+Object.keys(AUG).length+'. Prism is just as likely'):S.keep==='cash'?_('돈 '+won(SEED(S.winter+1))+'을 들고 시작해요','Start with '+won(SEED(S.winter+1))):AUG[S.keep].n+': '+AUG[S.keep].d};kept();
  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.keep=b.dataset.k;save();kept()});
  $(bonus?'adb':'next').focus({preventScroll:true});
- $('next').onclick=()=>{if(adBusy)return;offer=null;const k=S.keep;Object.assign(S,run0());S.winter++;S.gm=GM(S.winter);S.rr=rolls();const fresh1=ULT.filter(q=>WOOD[q].ult===S.winter);const luck=k==='rand';if(luck)S.aug=[Object.keys(AUG)[Math.floor(Math.random()*Object.keys(AUG).length)]];else if(AUG[k])S.aug=[k];haul=pure=0;S.money=2000*S.perk[5]+(k==='cash'?SEED(S.winter):0);combo=fever=0;wait=35;tab='perk';save();shut();draw();scene&&scene.reset2();toast(_('불씨로 능력을 키워 보세요','Spend embers on perks'));if(fresh1.length)toast(_('새 초희귀 나무가 나오기 시작했어요','A new ultra-rare tree can now appear'));
-  if(luck){card(_('무작위 보답','Random gift'),_(TIER[AUG[S.aug[0]].t][0]+' 등급이 나왔어요','You got a '+TIER[AUG[S.aug[0]].t][1]+' one'),`<div class="gifts">${gift(S.aug[0],1,'div','')}</div><button class="go" data-x>${_('시작하기','Start')}</button>`);scene&&!calm&&scene.cheer(FAM[AUG[S.aug[0]].f].c);coin()}};
+ $('next').onclick=()=>{if(adBusy)return;offer=null;const k=S.keep;Object.assign(S,run0());S.winter++;S.gm=GM(S.winter);S.rr=rolls();const fresh1=ULT.filter(q=>WOOD[q].ult===S.winter);const luck=k==='rand';if(luck)S.aug=[Object.keys(AUG)[Math.floor(Math.random()*Object.keys(AUG).length)]];else if(AUG[k])S.aug=[k];haul=pure=0;S.money=seedPay(S.winter)+(k==='cash'?SEED(S.winter):0);combo=fever=0;wait=35;tab='perk';save();shut();draw();scene&&scene.reset2();toast(_('불씨로 능력을 키워 보세요','Spend embers on perks'));if(fresh1.length)toast(_('새 초희귀 나무가 나오기 시작했어요','A new ultra-rare tree can now appear'));
+  const show=()=>{if(luck){card(_('무작위 보답','Random gift'),_(TIER[AUG[S.aug[0]].t][0]+' 등급이 나왔어요','You got a '+TIER[AUG[S.aug[0]].t][1]+' one'),`<div class="gifts">${gift(S.aug[0],1,'div','')}</div><button class="go" data-x>${_('시작하기','Start')}</button>`);scene&&!calm&&scene.cheer(FAM[AUG[S.aug[0]].f].c);coin()}},ev=eventAt(S.winter);if(ev)eventCard(ev,show);else show()};
 }
+/* ---------- 큰 사건: 네 번째 겨울부터 세 겨울마다 ---------- */
+const evArt=e=>e.k==='crew'?`<img src="${ART.c0r}" alt=""><img src="${ART.c1r}" alt=""><img src="${ART.c3r}" alt="">`:e.k==='axe'?`<img src="${ART.a5}" alt=""><img src="${ART.a6}" alt="">`:`<svg class="vil on" viewBox="-84 -128 168 134" aria-hidden="true">${MILL(Math.max(1,mills()))}</svg>`;
+function eventCard(e,after){card(e.n,_('마을이 한 단계 강해졌어요','The village just got stronger'),`<div class="evt">${evArt(e)}</div><p class="evx">${e.k==='crew'?_('직원 속도','Crew speed'):_('모든 장작','All logs')} <b>×3</b></p><p class="note" style="word-break:keep-all">${e.d}</p><button class="go" id="evgo">${_('좋았어','Let\'s go')}</button>`);
+ $('evgo').onclick=()=>{shut();after()};[392,523,659,784,1047,1319].forEach((x,i)=>tone(x,x,.55,i*.1,'triangle',.2));if(!calm){$('modal').querySelector('.card').animate([{transform:'scale(.5)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.6},{transform:'none'}],{duration:520,easing:'ease-out'});if(scene)scene.cheer('#ffcf1f')}}
 /* ---------- 이웃의 보답: 그림과 고르는 창 ---------- */
 const coinArt='<circle cx="32" cy="32" r="25" fill="#d98c08"/><circle cx="30" cy="30" r="24" fill="#ffcf1f"/><circle cx="30" cy="30" r="17" fill="#ffe57a"/><path d="M22 22l4 16 4-12 4 12 4-16M19 28h22" stroke="#a8630a" stroke-width="3.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
 const fl2='<path d="M33 2Q36 17 47 28T53 50Q47 64 30 63T8 46Q8 32 18 23Q19 32 25 34Q22 14 33 2Z" fill="#f0431f"/><path d="M31 29Q33 39 40 44T38 58Q23 63 20 51Q20 42 31 29Z" fill="#ffcf1f"/>';
@@ -756,8 +784,8 @@ async function shareView(k){
 /* ---------- 방치 모드: 화면은 쉬고 숫자만 자란다 ---------- */
 let zz=null,lock=null;
 function autoBuy(){
- for(let q=0;q<5;q++){const o=CREW.map((c,i)=>S.crew[i]<MAXC?[crewCost(i)/(c.r*mile(S.crew[i]+1)),crewCost(i),()=>S.crew[i]++]:null).filter(Boolean);
-  if(S.axeLv<49)o.push([axeCost()/(axePow(S.axeLv+1)-axePow())/2,axeCost(),()=>S.axeLv++]);o.sort((a,b)=>a[0]-b[0]);
+ for(let q=0;q<5;q++){const o=CREW.map((c,i)=>S.crew[i]<maxc()?[crewCost(i)/(c.r*mile(S.crew[i]+1)),crewCost(i),()=>S.crew[i]++]:null).filter(Boolean);
+  if(S.axeLv<AXTOP())o.push([axeCost()/(axePow(S.axeLv+1)-axePow())/2,axeCost(),()=>S.axeLv++]);o.sort((a,b)=>a[0]-b[0]);
   if(!o[0]||S.money<o[0][1])return;S.money-=o[0][1];o[0][2]();zz.buy++}
 }
 function sleep(){
@@ -811,22 +839,22 @@ const goalAt=(g,s)=>{const n=g.v.length,l=g.v[n-1],q=MORE[g.k],i=s-n+1;return s<
 const goalStep=g=>S.claim[g.k]||0,goalVal=g=>S.life[g.k]||0;
 const goalReady=g=>goalVal(g)>=goalAt(g,goalStep(g));
 const dayReady=q=>!q.ok&&q.n>=DAILY[q.i][2];
-const bulk=i=>{const room=MAXC-S.crew[i];if(amt===1||!room)return Math.min(1,room);if(amt===10)return Math.min(10,room);let n=1;while(n<room&&crewCost(i,n+1)<=S.money)n++;return n};
+const bulk=i=>{const room=maxc()-S.crew[i];if(amt===1||!room)return Math.min(1,room);if(amt===10)return Math.min(10,room);let n=1;while(n<room&&crewCost(i,n+1)<=S.money)n++;return n};
 const buy=(id,top,main)=>`<button class="buy" data-b="${id}"><small>${top}</small><span>${main}</span></button>`;
 function draw(){
  dirty=false;TABS.forEach(t=>$('t-'+t[0]).setAttribute('aria-selected',tab===t[0]));
  let h='';
  if(tab==='work'){
-  const t=tier(),st=S.axeLv-t*10,full=S.axeLv>=49;
+  const t=tier(),st=S.axeLv-t*10,full=S.axeLv>=AXTOP();
   h=S.pick>0?`<button class="r gift" data-v="2"><img src="${GIFT.box}" alt=""><div><h3>${_('이웃의 보답','Neighbor\'s gift')}${S.pick>1?`<small>${S.pick}${_('개','')}</small>`:''}</h3><p>${_('셋 중 하나를 고르세요','Pick one of three')}</p></div><span class="buy"><span>${_('고르기','Choose')}</span></span></button>`:'';
   h+=`<div class="r big"><img src="${ART['a'+t]}" alt=""><div><h3>${TIERS[t].n}<small>+${st}, ${_('숙련도','Skill')} ${level()}</small></h3><p>${_(`한 번에 <b>${f1(axePow())}개</b>`,`<b>${f1(axePow())}</b> per chop`)}${full?'':st===9?_(', 다음은 ',', next: ')+TIERS[t+1].n:' → '+f1(axePow(S.axeLv+1))}</p><div class="pips">${Array.from({length:10},(_,i)=>`<i style="--w:${i<=st?100:0}%"></i>`).join('')}</div></div>${full?buy('x','',_('최고','Max')):buy('axe',st===9?_('새 도끼','New axe'):_('강화','Upgrade'),won(axeCost()))}</div>
-  ${S.aug.length?`<button class="mine" data-v="1"><b>${_('이웃의 보답','Gifts')}</b><span>${S.aug.map(k=>`<img class="t${AUG[k].t}" src="${GIFT[k]}" alt="${AUG[k].n}">`).join('')}</span>${ic.g}</button>`:''}<div class="sec"><div>${_('직원과 장비','Crew and gear')}<br><span>${_('10, 25, 50명마다 2배','×2 at 10, 25 and 50')}</span></div><div class="seg">${[[1,_('1명','×1')],[10,_('10명','×10')],[99,_('최대','Max')]].map(a=>`<button data-a="${a[0]}" aria-pressed="${amt===a[0]}">${a[1]}</button>`).join('')}</div></div>`+
-  CREW.map((c,i)=>{const k=S.crew[i],n=bulk(i);const seg=[[0,10],[10,25],[25,50]];
+  ${S.aug.length?`<button class="mine" data-v="1"><b>${_('이웃의 보답','Gifts')}</b><span>${S.aug.map(k=>`<img class="t${AUG[k].t}" src="${GIFT[k]}" alt="${AUG[k].n}">`).join('')}</span>${ic.g}</button>`:''}<div class="sec"><div>${_('직원과 장비','Crew and gear')}<br><span>${maxc()>50?_('10, 25, 50, 75명마다 2배','×2 at 10, 25, 50 and 75'):_('10, 25, 50명마다 2배','×2 at 10, 25 and 50')}</span></div><div class="seg">${[[1,_('1명','×1')],[10,_('10명','×10')],[99,_('최대','Max')]].map(a=>`<button data-a="${a[0]}" aria-pressed="${amt===a[0]}">${a[1]}</button>`).join('')}</div></div>`+
+  CREW.map((c,i)=>{const k=S.crew[i],n=bulk(i);const seg=[[0,10],[10,25],[25,50],[50,75]].slice(0,maxc()>50?4:3),up=S.winter>=4?'r':'';
    if(i>1&&!k&&!S.crew[i-1])return`<div class="r"><img src="${ART['c'+i]}" alt="" style="filter:brightness(0);opacity:.3"><div><h3>${_('아직 비밀','Still a secret')}</h3><p>${_(CREW[i-1].n+(i===4?'을':'를')+' 먼저 들이세요','Get the '+CREW[i-1].n+' first')}</p></div></div>`;
-   return`<div class="r"><img src="${ART['c'+i]}" alt=""><div><h3>${c.n}<small>${k}/${MAXC}</small></h3><p>${k?_(`초당 <b>${f1(crewRate(i))}개</b>`,`<b>${f1(crewRate(i))}</b> per second`):c.say}</p><div class="pips">${seg.map(([a,b])=>`<i style="--w:${Math.max(0,Math.min(1,(k-a)/(b-a)))*100}%"></i>`).join('')}</div></div>${k>=MAXC?buy('x','',_('꽉 참','Full')):buy('c'+i,_(n+'명 고용','Hire '+n),won(crewCost(i,n)))}</div>`}).join('');
+   return`<div class="r"><img src="${ART['c'+i+up]}" alt=""><div><h3>${c.n}<small>${k}/${maxc()}</small></h3><p>${k?_(`초당 <b>${f1(crewRate(i))}개</b>`,`<b>${f1(crewRate(i))}</b> per second`):c.say}</p><div class="pips">${seg.map(([a,b])=>`<i style="--w:${Math.max(0,Math.min(1,(k-a)/(b-a)))*100}%"></i>`).join('')}</div></div>${k>=maxc()?buy('x','',_('꽉 참','Full')):buy('c'+i,_(n+'명 고용','Hire '+n),won(crewCost(i,n)))}</div>`}).join('');
  }else if(tab==='town'){
-  const q=townSum();h=`<div class="land">${townPic()}<p><span>${_('마을 '+q+'단계','Village level '+q)}</span><span>${_('평생 팬 장작 '+ea(S.life.logs),ea(S.life.logs)+' logs all time')}</span></p></div><div class="sec"><div>${_('마을에 투자하기','Invest in the village')}<br><span>${_('지은 건 겨울이 바뀌어도 남아요','Buildings stay through every winter')}</span></div></div>`+
-  TOWN.map((t,i)=>{const l=S.town[i],E=n=>t.d.replace('{}',townEff(i,n));return`<div class="r"><svg class="em vil s${seasonI()} on" viewBox="${l<1?'-48 -50 96 58':stage(l)<3?'-70 -106 140 112':'-92 -126 184 134'}" aria-hidden="true">${l?BUILD[i](stage(l)):plot}</svg><div><h3>${t.n}<small>${l}/${TMAX}</small></h3><p>${l?`<b>${E(l)}</b>`:E(1)}${l&&l<TMAX?` <span style="white-space:nowrap">→ ${townEff(i,l+1)}%</span>`:''}${t.say?'<br>'+t.say:''}</p></div>${l>=TMAX?buy('x','',_('완성','Done')):buy('b'+i,l?_('키우기','Upgrade'):_('짓기','Build'),won(townCost(i)))}</div>`}).join('');
+  const q=townSum();h=`<div class="land">${townPic()}<p><span>${_('마을 '+q+'단계','Village level '+q)}</span><span>${_('평생 팬 장작 '+ea(S.life.logs),ea(S.life.logs)+' logs all time')}</span></p></div><div class="sec"><div>${_('마을에 투자하기','Invest in the village')}<br><span>${_('모자라면 나눠 내세요. 낸 돈은 겨울이 바뀌어도 남아요','Pay in parts. What you put in stays through every winter')}</span></div></div>`+
+  TOWN.map((t,i)=>{const l=S.town[i],E=n=>t.d.replace('{}',townEff(i,n));return`<div class="r"><svg class="em vil s${seasonI()} on" viewBox="${l<1?'-48 -50 96 58':stage(l)<3?'-70 -106 140 112':'-92 -126 184 134'}" aria-hidden="true">${l?BUILD[i](stage(l)):plot}</svg><div><h3>${t.n}<small>${l}/${TMAX}</small></h3><p>${l?`<b>${E(l)}</b>`:E(1)}${l&&l<TMAX?` <span style="white-space:nowrap">→ ${townEff(i,l+1)}%</span>`:''}${t.say?'<br>'+t.say:''}</p>${l>=TMAX?'':`<div class="pips"><i style="--w:${Math.min(1,S.paid[i]/townCost(i))*100}%"></i></div><p class="pay">${f(S.paid[i])} / ${won(townCost(i))}</p>`}</div>${l>=TMAX?buy('x','',_('완성','Done')):buy('b'+i,...townBtn(i))}</div>`}).join('');
  }else if(tab==='quest'){
   const d=daily();
   h=`<div class="sec">${_('오늘 할 일','Today')}<span>${_('하나에 불씨 2개','2 embers each')}</span></div>`+d.q.map((q,i)=>{const[,n,v]=DAILY[q.i];return`<div class="r"><span class="em">${flame}</span><div><h3>${n[EN?1:0].replace('{}',v)}</h3><p>${Math.min(q.n,v)} / ${v}</p><div class="pips"><i style="--w:${Math.min(1,q.n/v)*100}%"></i></div></div>${q.ok?buy('x','',_('받음','Done')):buy('d'+i,_('불씨 2','2 embers'),_('받기','Claim'))}</div>`}).join('')+
@@ -836,17 +864,18 @@ function draw(){
   const cell=([k,w])=>{const n=S.dex[k]||0,l=dexLv(k),st=steps(k);return`<button class="d ${w.odd?'odd':''} ${w.ult?'ult':''} ${n?'':'no'} ${n&&!S.look[k]?'new':''}" data-w="${k}"><img src="${ART[k]}" alt=""><b>${n?w.n:'???'}</b>${n?`${_(l+'단계','Rank '+l)}<br>${f(n)}${l<5?' / '+f(st[l]):''}${_('개','')}`:w.ult&&S.winter<w.ult?_(nth(w.ult)+'부터','From '+nth(w.ult)):w.odd?'':w.tip||(w.h?_(HOUSE[w.h-1].n+'에 불을 켜면 나와요','Light '+HOUSE[w.h-1].n):_('곧 만나요','Soon'))}${w.odd&&!(w.ult>S.winter)?`${n?'<br>':''}${_('확률 '+w.odd+'%',w.odd+'% chance')}`:''}</button>`},all=Object.entries(WOOD);
   h=`<div class="sec"><div>${_('나무 도감','Tree collection')}<br><span>${_('1단계마다 장작값 +4%, 지금','Wood price +4% per rank, now')} +${dexAll()*4}%</span></div></div><div class="dex">${all.filter(x=>!x[1].odd).map(cell).join('')}</div><div class="sec"><div>${_('희귀 나무','Rare trees')}<br><span>${_(`첫 발견에 불씨 3개. ${PITY}번 안에 하나는 꼭 나와요`,`3 embers on first find. One is guaranteed within ${PITY} logs`)}</span></div></div><div class="dex">${all.filter(x=>x[1].odd&&!x[1].ult).map(cell).join('')}</div><div class="sec"><div>${_('초희귀 나무','Ultra-rare trees')}<br><span>${S.winter<3?_('세 번째 겨울부터 나와요. 첫 발견에 불씨 15개','From Winter 3. 15 embers on first find'):_(`첫 발견에 불씨 15개. ${f(PITY2)}번 안에 하나는 꼭 나와요`,`15 embers on first find. One is guaranteed within ${f(PITY2)} logs`)}</span></div></div><div class="dex">${all.filter(x=>x[1].ult).map(cell).join('')}</div>`;
  }else{
-  h=`<div class="r big"><span class="em">${flame}</span><div><h3>${_('불씨 '+S.embers+'개',S.embers+' embers')}</h3><p>${_('겨울이 바뀌어도 남는 능력에 씁니다','Spend them on perks that last through every winter')}</p></div></div>`+PERK.map((p,i)=>`<div class="r" style="grid-template-columns:minmax(0,1fr) auto;padding-left:14px"><div><h3>${p.n}<small>${S.perk[i]}/${p.max}</small></h3><p>${p.d}</p></div>${S.perk[i]>=p.max?buy('x','',_('최고','Max')):buy('p'+i,_('불씨','Embers'),perkCost(i)+_('개',''))}</div>`).join('')+
+  h=`<div class="r big"><span class="em">${flame}</span><div><h3>${_('불씨 '+S.embers+'개',S.embers+' embers')}</h3><p>${_('겨울이 바뀌어도 남는 능력에 씁니다','Spend them on perks that last through every winter')}</p></div></div>`+PERK.map((p,i)=>`<div class="r" style="grid-template-columns:minmax(0,1fr) auto;padding-left:14px"><div><h3>${p.n}<small>${S.perk[i]}/${p.max}</small></h3><p>${i===5?_(`다음 겨울 시작 자금 <b>${won(seedPay(S.winter+1))}</b>${S.perk[5]<p.max?' → '+won(seedPay(S.winter+1,S.perk[5]+1)):''}`,`Next winter starts with <b>${won(seedPay(S.winter+1))}</b>${S.perk[5]<p.max?' → '+won(seedPay(S.winter+1,S.perk[5]+1)):''}`):p.d}</p></div>${S.perk[i]>=p.max?buy('x','',_('최고','Max')):buy('p'+i,_('불씨','Embers'),perkCost(i)+_('개',''))}</div>`).join('')+
   `<div class="sec">${_('올해는','This year:')} ${RULE[rule()].n}</div><div class="r" style="grid-template-columns:1fr;padding:12px 14px"><p style="margin:0">${RULE[rule()].d}. ${_('겨울마다 규칙이 바뀝니다.','The rule changes every winter.')}</p></div>`;
  }
  if(S.end&&playing)h=`<button class="go" data-n="1">${_('결산으로 돌아가기','Back to winter summary')}</button>`+h;
  $('pane').innerHTML=h;afford();
 }
 function can(b){const c=b[0],i=+b.slice(1);
- if(b==='axe')return S.axeLv<49&&S.money>=axeCost();if(c==='c')return bulk(i)>0&&S.money>=crewCost(i,bulk(i));
- if(c==='b')return S.town[i]<TMAX&&S.money>=townCost(i);if(c==='d')return dayReady(daily().q[i]);if(c==='g')return goalReady(GOALS[i]);if(c==='p')return S.perk[i]<PERK[i].max&&S.embers>=perkCost(i);return false}
-function afford(){document.querySelectorAll('[data-b]').forEach(e=>e.disabled=!can(e.dataset.b));
- const dot=(t,v)=>$('t-'+t).classList.toggle('dot',!!v);dot('work',can('axe')||S.pick>0);dot('town',TOWN.some((t,i)=>S.town[i]<TMAX&&S.money>=townCost(i)*3));dot('dex',Object.keys(S.dex).some(k=>!S.look[k]));dot('quest',daily().q.some(dayReady)||GOALS.some(goalReady));dot('perk',PERK.some((p,i)=>can('p'+i)))}
+ if(b==='axe')return S.axeLv<AXTOP()&&S.money>=axeCost();if(c==='c')return bulk(i)>0&&S.money>=crewCost(i,bulk(i));
+ if(c==='b')return S.town[i]<TMAX&&(S.money>=townLeft(i)||townGive(i)>=townCost(i)/1000);if(c==='d')return dayReady(daily().q[i]);if(c==='g')return goalReady(GOALS[i]);if(c==='p')return S.perk[i]<PERK[i].max&&S.embers>=perkCost(i);return false}
+const townBtn=i=>{const all=S.money>=townLeft(i);return[all?S.town[i]?_('키우기','Upgrade'):_('짓기','Build'):S.end?_('모두 보태기','Add all'):_('절반 보태기','Add half'),won(townGive(i))]};
+function afford(){if(tab==='town')TOWN.forEach((t,i)=>{const e=document.querySelector(`[data-b=b${i}]`);if(!e)return;const[a,b]=townBtn(i);if(e.firstChild.textContent!==a)e.firstChild.textContent=a;if(e.lastChild.textContent!==b)e.lastChild.textContent=b});document.querySelectorAll('[data-b]').forEach(e=>e.disabled=!can(e.dataset.b));
+ const dot=(t,v)=>$('t-'+t).classList.toggle('dot',!!v);dot('work',can('axe')||S.pick>0);dot('town',TOWN.some((t,i)=>S.town[i]<TMAX&&S.money>=townLeft(i)*3));dot('dex',Object.keys(S.dex).some(k=>!S.look[k]));dot('quest',daily().q.some(dayReady)||GOALS.some(goalReady));dot('perk',PERK.some((p,i)=>can('p'+i)))}
 $('pane').onclick=e=>{
  const q=e.target.closest('[data-w]');if(q){woodView(q.dataset.w);return}
  if(e.target.closest('[data-n]')){finish1();return}
@@ -858,7 +887,8 @@ $('pane').onclick=e=>{
  else if(b[0]==='d'){const d=daily();d.q[i].ok=true;S.embers+=2;if(!d.stamp){d.stamp=true;S.stamps++;if(S.stamps%7===0){S.embers+=10;toast(_('도장 7개! 불씨 +10','7 stamps! +10 embers'))}}}
  else if(b[0]==='g'){const g=GOALS[i];S.embers+=3+goalStep(g)*2;S.claim[g.k]=goalStep(g)+1}
  else if(b[0]==='p'){S.embers-=perkCost(i);S.perk[i]++}
- else if(b[0]==='b'){const o=stage(S.town[i]),r=rolls();S.money-=townCost(i);S.town[i]++;S.rr+=rolls()-r;raised=i;[262,330,392,523].forEach((x,q)=>tone(x,x*1.01,.16,q*.07,'triangle',.18));if(stage(S.town[i])>o)toast(o?_(TOWN[i].n+' 증축 완료!',TOWN[i].n+' got bigger!'):_(TOWN[i].n+' 완공!',TOWN[i].n+' is built!'));else if(rolls()>r)toast(_('다시 뽑기 +1','Reroll +1'))}
+ else if(b[0]==='b'){const g=townGive(i);if(g<townLeft(i)){S.money-=g;S.paid[i]+=g;toast(_(TOWN[i].n+'에 '+won(g)+' 보탰어요',won(g)+' added to '+TOWN[i].n));coin();save();draw();hud();return}
+  const o=stage(S.town[i]),r=rolls();S.money-=g;S.paid[i]=0;S.town[i]++;S.rr+=rolls()-r;raised=i;[262,330,392,523].forEach((x,q)=>tone(x,x*1.01,.16,q*.07,'triangle',.18));if(stage(S.town[i])>o)toast(o?_(TOWN[i].n+' 증축 완료!',TOWN[i].n+' got bigger!'):_(TOWN[i].n+' 완공!',TOWN[i].n+' is built!'));else if(rolls()>r)toast(_('다시 뽑기 +1','Reroll +1'))}
  coin();save();draw();hud();if(raised>=0){const e=$('bd'+raised);raised=-1;if(e&&!calm)e.animate([{transform:'scale(1.25,.55)'},{transform:'scale(.86,1.25)',offset:.4},{transform:'scale(1.07,.94)',offset:.7},{transform:'none'}],{duration:520,easing:'ease-out'})}const n=document.querySelector(`[data-b="${b}"]`);if(n)n.focus({preventScroll:true})};
 
 /* ---------- 상단 표시 ---------- */
@@ -926,12 +956,12 @@ class Game extends Phaser.Scene{
   if(this.wx)this.weather()}
  /* 부품을 한 벌로 묶는다. 원점은 두 발 사이의 땅 */
  unit(i){const C=CUT['c'+i],o=this.add.container(0,0).setDepth(i===4?.8:1+(i<2?.1:0)).setVisible(false),put=(p,x=75,y=45)=>this.add.image(x-75,y-112,'c'+i+p).setOrigin(x/150,(y+30)/150).setDisplaySize(150,150);
-  o.add(put('b'));if(C.k)o.add(o.log=put('k',C.hit[0],C.hit[1]));
+  o.add(o.body=put('b'));if(C.k)o.add(o.log=put('k',C.hit[0],C.hit[1]));
   if(C.m){const[a,b]=C.at||[75,45];o.arm=this.add.container(a-75,b-112);const m=put('m',a,b).setPosition(0,0);o.arm.add(m);if(C.s){o.saw=put('s',...C.spin);o.saw.x-=o.arm.x;o.saw.y-=o.arm.y;o.arm.add(o.saw)}o.ax=o.arm.x;o.add(o.arm)}
   o.ph=i*.37;o.jump=0;return o}
  /* 치켜들었다가 내려찍는 한 박자. 내려찍는 순간 장작 하나가 진행도로 날아간다 */
  work(t,dt){const g=this.beam.clear();
-  this.staff.forEach((o,i)=>{const v=playing&&S.crew[i]>0;if(o.visible!==v)o.setVisible(v);if(!v)return;const C=CUT['c'+i];
+  this.staff.forEach((o,i)=>{const v=playing&&S.crew[i]>0;if(o.visible!==v)o.setVisible(v);if(!v)return;const C=CUT['c'+i],tx='c'+i+(S.winter>=4?'B':'b');if(o.body.texture.key!==tx)o.body.setTexture(tx).setDisplaySize(150,150);
    o.jump=Math.max(0,o.jump-dt/220);o.y=o.by-Math.sin(o.jump*Math.PI)*this.sz*.12;
    const was=o.ph;o.ph+=dt/([1500,1250,1700,1000,2600][i]/(1+.22*Math.log2(mile(S.crew[i]))));const p=o.ph%1,hit=Math.floor(was-.8)!==Math.floor(o.ph-.8);
    if(i===4){const T={x:this.W*.955,y:this.by-this.sz*.62},a=Math.atan2(T.y-o.y,T.x-o.x);o.rotation=a-1.15+Math.sin(t/900)*.03;o.y+=Math.sin(t/700)*3;
@@ -1056,6 +1086,8 @@ class Game extends Phaser.Scene{
   if(k===1){rib(wd*1.3,d,.6);rib(wd*.8,0xffffff,1)}
   if(k===2){rib(wd*2,0xd9341a,.45);rib(wd*1.2,c,.95);rib(wd*.5,0xfff0b0,1)}
   if(k===3){rib(wd*2,d,.4);rib(wd*1.1,c,.9);rib(wd*.4,0xffffff,1);g.fillStyle(0xffffff,.9);for(let i=1;i<n;i+=2){const p=P[i],z=4+i%3*2,ox=(i*37%30)-15,oy=(i*53%30)-15;g.fillPoints([{x:p.x+ox,y:p.y+oy-z},{x:p.x+ox+z*.6,y:p.y+oy},{x:p.x+ox,y:p.y+oy+z},{x:p.x+ox-z*.6,y:p.y+oy}],true)}}
+  if(k===5){rib(wd*1.9,0x7d0f24,.5);rib(wd*1.25,0xff5a1f,.95,3);rib(wd*.6,c,1);this.ember.setParticleTint(0xffb02e).emitParticleAt(P[n-1].x,P[n-1].y,1)}
+  if(k===6){rib(wd*1.9,d,.5);rib(wd*1.3,0xff9ad8,.8,4);rib(wd*.9,0x6fe6ff,.9,-3);rib(wd*.4,0xffffff,1);g.fillStyle(0xffffff,1);for(let i=1;i<n;i+=2){const p=P[i],z=3+i%3*2,x=p.x+(i*41%44)-22,y=p.y+(i*59%44)-22;g.fillPoints([{x,y:y-z*1.6},{x:x+z*.5,y},{x,y:y+z*1.6},{x:x-z*.5,y}],true)}}
   if(k===4){rib(wd*1.8,d,.55);rib(wd*.8,c,1,5);rib(wd*.35,0xffffff,1);g.lineStyle(3,c);for(let i=2;i<n;i+=3){const p=P[i];g.lineBetween(p.x,p.y,p.x+R(-34,34),p.y+R(-34,34))}}
  }
 }
@@ -1099,14 +1131,14 @@ function setLang(v){EN=v;try{localStorage.setItem(LKEY,v?'en':'ko')}catch(e){}wo
 document.body.classList.add('lob');words();
 /* ---------- 업데이트 소식: 하던 사람이 새 판에 처음 들어왔을 때 한 번만. 알릴 것이 있는 판에서만 NEWS를 바꾼다 ----------
    저장(S)에 적으면 마지막 접속 시각이 바뀌어 자리 비운 보상이 사라지므로 따로 적는다 */
-const NEWS='0.4.0',NKEY=KEY+'-news';
+const NEWS='0.5.0',NKEY=KEY+'-news';
 function news(){
  const row=(img,t,d)=>`<li>${img}<span><b>${t}</b>${d}</span></li>`,im=u=>`<img src="${u}" alt="">`;
- card(_('새로워졌어요','What\'s new'),_('장작좀해 0.4 업데이트','Go Chop Wood 0.4'),`<ul class="news">${
-  row(im(GIFT.box),_('이웃의 보답','Neighbors\' gifts'),_('집에 불을 켤 때마다 셋 중 하나를 골라요. 같은 계열을 모으면 세트가 켜져요.','Light a house, pick one of three. Matching kinds switch on set bonuses.'))}${
-  row(`<svg class="vil on" viewBox="-70 -106 140 112" aria-hidden="true">${BUILD[0](2)}</svg>`,_('내 마을','Your village'),_('번 돈으로 건물을 지어요. 겨울이 바뀌어도 그대로 남아요.','Spend money on buildings. They stay through every winter.'))}${
-  row(im(ART.chicken),_('새 나무 일곱 그루','Seven new trees'),_('바오밥, 떡볶이, 그리고 겨울을 넘겨야 열리는 초희귀 나무.','Baobab, Tteokbokki, and ultra-rares that unlock in later winters.'))}${
-  row(`<span class="fl3">${flame}</span>`,_('끝없는 평생 목표','Endless lifetime goals'),_('목표를 다 깨도 계속 이어져요. 불씨 능력도 더 키울 수 있어요.','Goals never run out, and ember perks go higher.'))}</ul><p class="note" style="word-break:keep-all">${_('다른 앱에 다녀오면 화면이 멈추던 문제도 고쳤어요. 하던 기록은 그대로예요.','Also fixed: the screen freezing after switching apps. Your save is untouched.')}</p><button class="go" data-x>${_('확인','Got it')}</button>`);
+ card(_('새로워졌어요','What\'s new'),_('장작좀해 0.5 업데이트','Go Chop Wood 0.5'),`<ul class="news">${
+row(im(ART.c1r),_('직원 승급, 네 번째 겨울','Crew promotion, Winter 4'),_('모두 왕관을 쓰고 3배로 일해요.','Crowns for everyone, and 3× the work.'))}${
+  row(im(ART.a5),_('전설의 도끼, 일곱 번째 겨울','Legendary axes, Winter 7'),_('새 도끼 두 자루가 열리고, 손도 직원도 3배.','Two new axes. Hands and crew both 3×.'))}${
+  row(`<svg class="vil on" viewBox="-84 -128 168 134" aria-hidden="true">${MILL(1)}</svg>`,_('마을 제재소, 열 번째 겨울','Village sawmill, Winter 10'),_('손도 직원도 3배. 그 뒤로도 세 겨울마다 커져요.','Hands and crew 3×. It keeps growing every three winters.'))}${
+  row(`<svg class="vil on" viewBox="-70 -106 140 112" aria-hidden="true">${BUILD[0](2)}</svg>`,_('마을은 나눠 내기','Pay for the village in parts'),_('모자라면 있는 만큼 보태세요. 낸 돈은 겨울이 바뀌어도 남아요.','Short on cash? Add what you have. It stays through every winter.'))}</ul><p class="note" style="word-break:keep-all">${_('후반 겨울이 너무 길던 것도 줄였어요. 이미 지나온 겨울의 힘은 바로 받아요.','Late winters are shorter too. Power from winters you already passed is yours right away.')}</p><button class="go" data-x>${_('확인','Got it')}</button>`);
  $('modal').querySelector('[data-x]').onclick=()=>{try{localStorage.setItem(NKEY,NEWS)}catch(e){}shut()}}
 try{if(localStorage.getItem(NKEY)!==NEWS){if(has)news();else localStorage.setItem(NKEY,NEWS)}}catch(e){}
 daily();face2();draw();hud();
